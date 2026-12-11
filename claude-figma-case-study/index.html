@@ -1,0 +1,663 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/blog/img/favicon.png">
+  <link rel="icon" href="/blog/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="為了準備公司的 Claude 教學，我想要一個能讓設計師「哇」一聲的示範：不開 Figma、不拉任何圖層，只在終端機裡跟 Claude 說話，把一個求職網站的首頁搬進 Figma，而且不是一張死圖，是有 Tokens、有元件、有動畫和 hover、還有手機版的設計稿。這篇是那次協作的真實紀錄 —— 我下的 5 句指令、它做了什麼，以及踩到的坑。">
+  <meta name="author" content="Alan Liu">
+  <meta name="keywords" content="">
+  <meta name="description" content="為了準備公司的 Claude 教學，我想要一個能讓設計師「哇」一聲的示範：不開 Figma、不拉任何圖層，只在終端機裡跟 Claude 說話，把一個求職網站的首頁搬進 Figma，而且不是一張死圖，是有 Tokens、有元件、有動畫和 hover、還有手機版的設計稿。這篇是那次協作的真實紀錄 —— 我下的 5 句指令、它做了什麼，以及踩到的坑。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="實戰紀錄：5 句話把官網搬進 Figma">
+<meta property="og:url" content="https://hi-alan-liu.github.io/claude-figma-case-study/index.html">
+<meta property="og:site_name" content="劉穎｜Alan Liu">
+<meta property="og:description" content="為了準備公司的 Claude 教學，我想要一個能讓設計師「哇」一聲的示範：不開 Figma、不拉任何圖層，只在終端機裡跟 Claude 說話，把一個求職網站的首頁搬進 Figma，而且不是一張死圖，是有 Tokens、有元件、有動畫和 hover、還有手機版的設計稿。這篇是那次協作的真實紀錄 —— 我下的 5 句指令、它做了什麼，以及踩到的坑。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://hi-alan-liu.github.io/blog/claude-figma-case-study/flow.svg">
+<meta property="og:image" content="https://hi-alan-liu.github.io/blog/claude-figma-case-study/hover.svg">
+<meta property="og:image" content="https://hi-alan-liu.github.io/blog/claude-figma-case-study/desktop-mobile.svg">
+<meta property="article:published_time" content="2026-12-11T03:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T09:59:31.896Z">
+<meta property="article:author" content="Alan Liu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Design System">
+<meta property="article:tag" content="Figma">
+<meta property="article:tag" content="MCP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hi-alan-liu.github.io/blog/claude-figma-case-study/flow.svg">
+  
+  <title>實戰紀錄：5 句話把官網搬進 Figma - 劉穎｜Alan Liu</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/blog/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.css" />
+  
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/blog/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"hi-alan-liu.github.io","root":"/blog/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/blog/local-search.xml"};
+  </script>
+  <script  src="/blog/js/utils.js" ></script>
+  <script  src="/blog/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/blog/">
+      <strong>Alan Liu</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/">
+                <i class="iconfont icon-home-fill"></i>
+                首頁
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                封存
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分類
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                標籤
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/about/">
+                <i class="iconfont icon-user-fill"></i>
+                關於
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/blog/img/default.gif') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="實戰紀錄：5 句話把官網搬進 Figma">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2026-12-11 11:00" pubdate>
+        2026年12月11日 上午
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      2.1k 字
+    </span>
+  
+
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      6 分钟
+    </span>
+  
+
+  
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">實戰紀錄：5 句話把官網搬進 Figma</h1>
+            
+            <div class="markdown-body">
+              <p>為了準備公司的 Claude 教學，我想要一個能讓設計師「哇」一聲的示範：不開 Figma、不拉任何圖層，只在終端機裡跟 Claude 說話，把一個求職網站的首頁搬進 Figma，而且不是一張死圖，是<strong>有 Tokens、有元件、有動畫和 hover、還有手機版</strong>的設計稿。這篇是那次協作的真實紀錄 —— 我下的 5 句指令、它做了什麼，以及踩到的坑。</p>
+<span id="more"></span>
+
+<blockquote>
+<p>環境設定（安裝 Claude Code、加入 Figma MCP）請看 <a href="/blog/claude-figma-for-uiux/" title="給 UI/UX 的 Claude × Figma 入門：從沒開過終端機開始">給 UI/UX 的 Claude × Figma 入門</a>。</p>
+<p>實際的網站與 Figma 檔屬於公司內部專案，文中網址以 <code>example.com</code> 代替，圖片皆為示意圖。</p>
+</blockquote>
+<hr>
+<h2 id="成果先看"><a href="#成果先看" class="headerlink" title="成果先看"></a>成果先看</h2><p><img src="/blog/claude-figma-case-study/flow.svg" srcset="/blog/img/loading.gif" lazyload alt="5 句指令對應的 5 個步驟：擷取網頁、拆解、動畫、Hover、Mobile 版"></p>
+<p>最後拿到的東西：</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>數量</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design Tokens</td>
+<td>21</td>
+<td>顏色、間距、圓角變數，含 hover 色</td>
+</tr>
+<tr>
+<td>文字樣式</td>
+<td>7</td>
+<td>Display、H2、H3、內文、標籤……</td>
+</tr>
+<tr>
+<td>元件</td>
+<td>8</td>
+<td>按鈕、職缺卡、最新消息、導覽列（含手機版）……</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>2</td>
+<td>桌機 1440 與手機 390，都能在原型模式捲動、看 hover</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="第-1-句：「把首頁搬過去」"><a href="#第-1-句：「把首頁搬過去」" class="headerlink" title="第 1 句：「把首頁搬過去」"></a>第 1 句：「把首頁搬過去」</h2><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">https://example.com 幫我將首頁部分搬過去<br></code></pre></td></tr></tbody></table></figure>
+
+<p>在這之前，我先請它在團隊資料夾建好新的 Figma 檔。Claude 接著做了兩件事：</p>
+<ol>
+<li><strong>擷取整頁</strong>：用 Figma MCP 的網頁擷取功能，把首頁轉成可編輯的圖層，當作「原稿」放在畫布最左邊。</li>
+<li><strong>回報問題並給建議</strong>：它發現擷取出來的是一大坨圖層，沒有元件、沒有變數，於是建議下一步「拆成 Tokens 和元件，再用元件重組一份首頁」。</li>
+</ol>
+<blockquote>
+<p>💡 擷取不是 100% 完美：網站的一段漸層背景被轉成了顏色硬切的紫色色塊，cookie 提示列也被一起擷取進來。Claude 自己檢查截圖時發現，順手清掉了。</p>
+</blockquote>
+<hr>
+<h2 id="第-2-句：「按照建議幫我拆」"><a href="#第-2-句：「按照建議幫我拆」" class="headerlink" title="第 2 句：「按照建議幫我拆」"></a>第 2 句：「按照建議幫我拆」</h2><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">按照建議幫我拆，這只是範例，稍微有個樣子就行了<br></code></pre></td></tr></tbody></table></figure>
+
+<p>這句是整個案例的核心。Claude 從擷取稿裡歸納出：</p>
+<ul>
+<li><strong>Tokens</strong>：品牌紫、深紫、橘、黃、背景、邊框、文字色，加上 5 級間距和 3 種圓角，全部建成 Figma 變數。</li>
+<li><strong>文字樣式</strong>：統一用 Noto Sans TC，7 個層級。</li>
+<li><strong>元件</strong>：Button（Primary／Secondary／Accent）、Tag、JobCard、SectionHeader、StepCard、NewsItem、Navbar。</li>
+<li><strong>重組首頁</strong>：用這些元件重新排出一份首頁，每個顏色、字級都綁在變數和樣式上。</li>
+</ul>
+<p>「稍微有個樣子就行」這種話它聽得懂 —— 它沒有去追每個像素，而是把力氣花在結構上。</p>
+<hr>
+<h2 id="第-3-句：「動畫也補上」"><a href="#第-3-句：「動畫也補上」" class="headerlink" title="第 3 句：「動畫也補上」"></a>第 3 句：「動畫也補上」</h2><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">動畫的部分也幫我補上<br></code></pre></td></tr></tbody></table></figure>
+
+<p>Claude 先去讀原網站的 CSS keyframes，找出 Hero 的漂浮動畫（4 秒上下 6px）和 CTA 按鈕的脈衝光圈，再用 Figma 的時間軸重做：</p>
+<ul>
+<li>廣告輪播：每 3 秒滑到下一張，最後回到第一張。</li>
+<li>進場：導覽列、標題、搜尋列依序淡入浮上，職缺卡逐張錯開出現。</li>
+<li>插圖漂浮、按鈕脈衝光圈。</li>
+</ul>
+<hr>
+<h2 id="第-4-句：「hover-要在原型模式看得到」"><a href="#第-4-句：「hover-要在原型模式看得到」" class="headerlink" title="第 4 句：「hover 要在原型模式看得到」"></a>第 4 句：「hover 要在原型模式看得到」</h2><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">hover 效果也幫我補上，並且希望能在原型模式上看得到效果<br></code></pre></td></tr></tbody></table></figure>
+
+<p>它做的是 Figma 正規做法：替 Button、JobCard、NewsItem 各加一個 <strong>Hover 變體</strong>，再設定「滑鼠移入 → 切換到 Hover 變體」，用 Smart Animate 0.2 秒過渡。最後把首頁設成 1440×900 的可捲動視窗，並建立原型起點。</p>
+<p><img src="/blog/claude-figma-case-study/hover.svg" srcset="/blog/img/loading.gif" lazyload alt="卡片元件的 Default 與 Hover 兩個變體，滑鼠移入時以 Smart Animate 切換"></p>
+<hr>
+<h2 id="第-5-句：「也幫我補上-Mobile-版」"><a href="#第-5-句：「也幫我補上-Mobile-版」" class="headerlink" title="第 5 句：「也幫我補上 Mobile 版」"></a>第 5 句：「也幫我補上 Mobile 版」</h2><figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">也幫我補上 Mobile 版<br></code></pre></td></tr></tbody></table></figure>
+
+<p>Claude 先用瀏覽器打開原網站的手機版截圖，對照著排出 390 寬的版本：漢堡選單、兩欄職缺卡、直排的各區塊。重點是<strong>元件共用</strong>：</p>
+<ul>
+<li>職缺卡、按鈕、標題組直接沿用桌機版元件。</li>
+<li>NewsItem 多了 <code>Size = Desktop / Mobile</code> 屬性，同一個元件兩種版型。</li>
+<li>新增 <code>Navbar/Mobile</code> 元件。</li>
+</ul>
+<p>所以示範時說一句「把品牌紫改成藍色」，<strong>桌機和手機會同時變色</strong> —— 這是元件化最直觀的好處。</p>
+<p><img src="/blog/claude-figma-case-study/desktop-mobile.svg" srcset="/blog/img/loading.gif" lazyload alt="桌機版與手機版共用同一個職缺卡元件"></p>
+<hr>
+<h2 id="踩到的坑"><a href="#踩到的坑" class="headerlink" title="踩到的坑"></a>踩到的坑</h2><table>
+<thead>
+<tr>
+<th>狀況</th>
+<th>原因與處理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>想要「捲到才播放」的動畫</td>
+<td>Figma 原型沒有捲動觸發，時間軸動畫在頁面載入時播放；這點要先跟大家說清楚</td>
+</tr>
+<tr>
+<td>導覽列沒有固定在頂部</td>
+<td>透過 API 無法替元件實例設定固定位置，要在 Figma 介面手動設</td>
+</tr>
+<tr>
+<td>複製出來的 Hover 變體，文字屬性失效</td>
+<td>複製後要放回元件集合，並重新綁定文字屬性；Claude 檢查時自己發現並修好</td>
+</tr>
+<tr>
+<td>卡片內容多了一層白底</td>
+<td>自動版面框預設有白色填色，要清掉</td>
+</tr>
+<tr>
+<td>桌機版首頁被移到元件頁</td>
+<td>設定原型起點時報錯才發現，搬回原頁面後重設</td>
+</tr>
+</tbody></table>
+<p>這些坑大多是 Claude <strong>自己截圖檢查時發現的</strong>。我的心得是：請它「做完截圖給我看」，比直接相信它說「完成了」可靠得多。</p>
+<hr>
+<h2 id="我的幾個心法"><a href="#我的幾個心法" class="headerlink" title="我的幾個心法"></a>我的幾個心法</h2><ul>
+<li><strong>先要結構，再要細節</strong>：一開始就說「只是示範，有個樣子就好」，它會把時間花在 Tokens 和元件上，而不是像素。</li>
+<li><strong>一次一件事</strong>：5 句指令，各自只做一件事。出問題時很好定位。</li>
+<li><strong>要它截圖驗收</strong>：每一步做完都請它截圖對照原網站。</li>
+<li><strong>最後 20% 自己來</strong>：固定導覽列、細部間距，在 Figma 裡用滑鼠調更快。</li>
+</ul>
+<hr>
+<h2 id="結語"><a href="#結語" class="headerlink" title="結語"></a>結語</h2><p>整個過程我沒有在 Figma 裡拉過任何一個圖層，但每一步都在看、在判斷、在決定下一句要說什麼。這也是我在教學時最想傳達的：<strong>Claude 負責動手，設計師負責眼光</strong>。從一個網址開始，到一份能交給前端的設計系統，中間缺的只是把需求說清楚。</p>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/blog/categories/Tool/">Tool</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/Claude-Code/">Claude Code</a>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/AI/">AI</a>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/Figma/">Figma</a>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/MCP/">MCP</a>
+                    
+                      <a class="hover-with-bg" href="/blog/tags/Design-System/">Design System</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  <strong>本文作者: </strong><a href="/blog/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://hi-alan-liu.github.io/blog/claude-figma-case-study/">https://hi-alan-liu.github.io/blog/claude-figma-case-study/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/blog/claude-figma-for-uiux/">
+                        <span class="hidden-mobile">給 UI/UX 的 Claude × Figma 入門：從沒開過終端機開始</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+              <!-- Comments -->
+              <article class="comments" id="comments" lazyload>
+                
+                  
+                
+                
+  <div class="disqus" style="width:100%">
+    <div id="disqus_thread"></div>
+    
+      <script type="text/javascript">
+        var disqus_config = function() {
+          this.page.url = 'https://hi-alan-liu.github.io/claude-figma-case-study/';
+          this.page.identifier = '/blog/claude-figma-case-study/';
+        };
+        Fluid.utils.loadComments('#disqus_thread', function() {
+          var d = document, s = d.createElement('script');
+          s.src = '//' + 'alanliublog' + '.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', new Date());
+          (d.head || d.body).appendChild(s);
+        });
+      </script>
+    
+    <noscript>Please enable JavaScript to view the comments</noscript>
+  </div>
+
+
+              </article>
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目錄</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            總訪問量 
+            <span id="busuanzi_value_site_pv"></span>
+             次
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            總訪客數 
+            <span id="busuanzi_value_site_uv"></span>
+             人
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
+<script  src="/blog/js/events.js" ></script>
+<script  src="/blog/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  <script  src="/blog/js/local-search.js" ></script>
+
+
+
+  
+    <script  src="/blog/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  
+    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4/anchor.min.js" ></script>
+  
+  
+    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js" ></script>
+  
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+    <!-- Google Analytics -->
+    <script defer>
+      window.ga = window.ga || function () { (ga.q = ga.q || []).push(arguments) };
+      ga.l = +new Date;
+      ga('create', 'G-RMEY7HCZWR', 'auto');
+      ga('send', 'pageview');
+    </script>
+    <script async src='https://www.google-analytics.com/analytics.js'></script>
+  
+
+  
+    <!-- Google gtag.js -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMEY7HCZWR"></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RMEY7HCZWR');
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/blog/js/boot.js" ></script>
+
+
+</body>
+</html>
