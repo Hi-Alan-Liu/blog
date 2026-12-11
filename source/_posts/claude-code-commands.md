@@ -15,7 +15,7 @@ date: 2026-03-24 12:00:00
 
 <!-- more -->
 
-Claude Code 是 Anthropic 推出的官方命令列工具，在專案目錄下輸入 `claude` 即可啟動互動式對話，Claude 會自動偵測所在的 Git 專案與環境資訊。輸入 `/exit` 或按下 `Ctrl + C` 即可離開。
+Claude Code 是 Anthropic 推出的官方命令列工具，在專案目錄下輸入 `claude` 即可啟動互動式對話，Claude 會自動偵測所在的 Git 專案與環境資訊。輸入 `/exit`、按 `Ctrl + D`，或連按兩次 `Ctrl + C` 即可離開。
 
 ---
 
@@ -73,8 +73,8 @@ Claude Code 是 Anthropic 推出的官方命令列工具，在專案目錄下輸
 /fast
 ```
 
-- 啟用快速輸出模式，使用相同模型但輸出速度更快
-- 適合需要快速回應的簡單任務，例如查詢語法、產生範本程式碼
+- 切換快速輸出模式：使用相同模型，但輸出速度更快
+- **費用較高**，且只支援部分模型，需要趕時間時再開，平常保持關閉即可
 
 ---
 
@@ -113,21 +113,22 @@ claude --dangerously-skip-permissions
 claude --dangerously-skip-permissions --resume da02b0e2-844b-4ed8-8d16-c57a32e3ba92
 ```
 
+- **比較安全的替代做法**：在對話中按 `Shift + Tab` 切換模式，或啟動時用 `--permission-mode` 指定，例如 `claude --permission-mode acceptEdits`（只自動接受檔案編輯，執行指令仍會詢問）、`--permission-mode plan`（只規劃、不動手）
+
 ---
 
 ## Skill 技能系統
 
 Skill 是 Claude Code 的專業化工作流程，以 `/` 加上技能名稱呼叫，能針對特定任務提供完整的操作步驟。
 
-**常見內建 Skill：**
+**常用內建指令：**
 
 | 指令 | 說明 |
 |------|------|
-| `/commit` | 分析變更並建立 Git commit |
-| `/review` | 對目前的 diff 進行 code review |
+| `/code-review` | 對目前的變更進行 code review（舊名 `/review`） |
 | `/help` | 查看使用說明 |
 
-除了內建 Skill，也可以安裝第三方技能套件來擴充功能，例如 {% post_link claude-code-gstack 'gstack 工作流程' %}。
+除了內建指令，也可以自己寫 Skill，或安裝第三方技能套件來擴充功能，例如 {% post_link claude-code-gstack 'gstack 工作流程' %}。
 
 ---
 
@@ -142,8 +143,8 @@ Claude Code 支援持久化的記憶系統，能在不同對話間保留重要�
 ```
 
 - Claude 會將資訊儲存到 `~/.claude/projects/<project>/memory/` 目錄
-- 記憶類型包含：使用者偏好（user）、工作回饋（feedback）、專案資訊（project）、外部參考（reference）
-- 未來的對話會自動載入相關記憶
+- 每則記憶是一個檔案，並由 `MEMORY.md` 索引統一列出
+- 未來的對話會自動載入相關記憶；輸入 `/memory` 可以查看與編輯
 
 ### CLAUDE.md — 專案指令檔
 
