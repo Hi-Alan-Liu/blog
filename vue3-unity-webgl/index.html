@@ -1,0 +1,655 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="Hi , 這是 Alan 隨手紀錄的程式手札">
+  <meta name="author" content="Alan Liu">
+  <meta name="keywords" content="">
+  <meta name="description" content="Vue3 × Unity WebGL 整合實戰紀錄前言 使用 Vue 作為前端框架 使用 Unity 製作 WebGL 遊戲 實作 Vue 與 Unity 雙向溝通 玩家可從遊戲大廳 Lobby 自由切換遊戲  經過整合後，能讓瀏覽器直接載入 Unity 遊戲，無需安裝 App，即可順暢遊玩。  環境版本   項目 版本    前端 Vue 3 + TypeScript   遊戲引擎 Unity">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vue3 × Unity WebGL 整合實戰紀錄">
+<meta property="og:url" content="https://blog.hialanliu.com/vue3-unity-webgl/index.html">
+<meta property="og:site_name" content="劉穎｜Alan Liu">
+<meta property="og:description" content="Vue3 × Unity WebGL 整合實戰紀錄前言 使用 Vue 作為前端框架 使用 Unity 製作 WebGL 遊戲 實作 Vue 與 Unity 雙向溝通 玩家可從遊戲大廳 Lobby 自由切換遊戲  經過整合後，能讓瀏覽器直接載入 Unity 遊戲，無需安裝 App，即可順暢遊玩。  環境版本   項目 版本    前端 Vue 3 + TypeScript   遊戲引擎 Unity">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.hialanliu.com/vue3-unity-webgl/1745334138859.jpg">
+<meta property="article:published_time" content="2025-04-28T07:11:00.000Z">
+<meta property="article:modified_time" content="2026-04-08T07:19:25.443Z">
+<meta property="article:author" content="Alan Liu">
+<meta property="article:tag" content="Unity">
+<meta property="article:tag" content="Vue.js">
+<meta property="article:tag" content="WebGL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.hialanliu.com/vue3-unity-webgl/1745334138859.jpg">
+  
+  <title>Vue3 × Unity WebGL 整合實戰紀錄 - 劉穎｜Alan Liu</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.css" />
+  
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Alan Liu</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首頁
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                封存
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分類
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                標籤
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                關於
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/img/default.gif') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="Vue3 × Unity WebGL 整合實戰紀錄">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2025-04-28 15:11" pubdate>
+        2025年4月28日 下午
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      3.7k 字
+    </span>
+  
+
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      12 分钟
+    </span>
+  
+
+  
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">Vue3 × Unity WebGL 整合實戰紀錄</h1>
+            
+            <div class="markdown-body">
+              <h1 id="Vue3-×-Unity-WebGL-整合實戰紀錄"><a href="#Vue3-×-Unity-WebGL-整合實戰紀錄" class="headerlink" title="Vue3 × Unity WebGL 整合實戰紀錄"></a>Vue3 × Unity WebGL 整合實戰紀錄</h1><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><ul>
+<li>使用 <strong>Vue</strong> 作為前端框架</li>
+<li>使用 <strong>Unity</strong> 製作 WebGL 遊戲</li>
+<li>實作 <strong>Vue 與 Unity 雙向溝通</strong></li>
+<li>玩家可從遊戲大廳 Lobby 自由切換遊戲</li>
+</ul>
+<p>經過整合後，能讓瀏覽器直接載入 Unity 遊戲，無需安裝 App，即可順暢遊玩。</p>
+<hr>
+<h2 id="環境版本"><a href="#環境版本" class="headerlink" title="環境版本"></a>環境版本</h2><table>
+<thead>
+<tr>
+<th align="left">項目</th>
+<th align="left">版本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">前端</td>
+<td align="left">Vue 3 + TypeScript</td>
+</tr>
+<tr>
+<td align="left">遊戲引擎</td>
+<td align="left">Unity 2021.3.22f1 LTS</td>
+</tr>
+<tr>
+<td align="left">WebGL Plugin</td>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/Marinerer/unity-webgl">Marinerer/unity-webgl</a></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="技術流程說明"><a href="#技術流程說明" class="headerlink" title="技術流程說明"></a>技術流程說明</h2><h3 id="Unity-Build"><a href="#Unity-Build" class="headerlink" title="Unity Build"></a>Unity Build</h3><ol>
+<li>設定 WebGL Build Target</li>
+<li>調整 Player Settings 以壓縮與最佳化</li>
+<li>Build 出 <code>.loader.js</code>, <code>.framework.js</code>, <code>.data</code>, <code>.wasm</code> 等檔案</li>
+<li>於網頁中引用與載入</li>
+</ol>
+<p>👉 <a href="#%E8%A3%9C%E5%85%85%E3%80%81Unity-WebGL-%E6%89%93%E5%8C%85%E8%A8%AD%E5%AE%9A">如何設定 Unity 打包最佳化？請點我跳到下方教學</a></p>
+<h3 id="Vue3-整合"><a href="#Vue3-整合" class="headerlink" title="Vue3 整合"></a>Vue3 整合</h3><ol>
+<li>使用 <code>unity-webgl</code> npm 套件封裝 Unity 載入</li>
+<li>雙向溝通：<ul>
+<li>Vue 傳訊息給 Unity</li>
+<li>Unity 回傳資料給 Vue</li>
+</ul>
+</li>
+<li>確保每次切換遊戲時完整釋放 Unity 實例，避免記憶體洩漏</li>
+</ol>
+<hr>
+<h2 id="Vue-端主要程式碼"><a href="#Vue-端主要程式碼" class="headerlink" title="Vue 端主要程式碼"></a>Vue 端主要程式碼</h2><h3 id="載入-Unity-遊戲"><a href="#載入-Unity-遊戲" class="headerlink" title="載入 Unity 遊戲"></a>載入 Unity 遊戲</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs vue">&lt;script setup lang="ts"&gt;<br>import { ref, onMounted } from "vue";<br>import UnityWebgl from "unity-webgl";<br>import Swal from "sweetalert2";<br>import { useRouter } from "vue-router";<br><br>const unityContext = ref&lt;InstanceType&lt;typeof UnityWebgl&gt; | null&gt;(null);<br>const router = useRouter();<br>const wait = (ms: number) =&gt; new Promise(resolve =&gt; setTimeout(resolve, ms));<br><br>onMounted(() =&gt; {<br>  Swal.fire({ title: "遊戲載入中", html: "載入進度：&lt;b&gt;0%&lt;/b&gt;", allowOutsideClick: false, showConfirmButton: false });<br><br>  const basePath = import.meta.env.VITE_APP_PROXY_URL;<br><br>  unityContext.value = new UnityWebgl("#unity-canvas", {<br>    loaderUrl: `${basePath}/Build/Project.loader.js`,<br>    dataUrl: `${basePath}/Build/Project.data.unityweb`,<br>    frameworkUrl: `${basePath}/Build/Project.framework.js.unityweb`,<br>    codeUrl: `${basePath}/Build/Project.wasm.unityweb`,<br>  });<br><br>  unityContext.value.on("progress", (progress: number) =&gt; {<br>    const percent = Math.round(progress * 100);<br>    const content = Swal.getHtmlContainer()?.querySelector("b");<br>    if (content) content.textContent = `${percent}%`;<br>  });<br><br>  unityContext.value.on("mounted", () =&gt; {<br>    Swal.close();<br>  });<br>});<br>&lt;/script&gt;<br><br>&lt;template&gt;<br>  &lt;div class="unity-container"&gt;<br>    &lt;canvas id="unity-canvas"&gt;&lt;/canvas&gt;<br>  &lt;/div&gt;<br>&lt;/template&gt;<br></code></pre></td></tr></tbody></table></figure>
+
+<p>特別注意：</p>
+<p>.loader.js, .framework.js, .data, .wasm 檔案路徑需要正確。</p>
+<p>我的檔案帶有 .unityweb 是因為使用 Unity 壓縮功能（Gzip）。</p>
+<p>另外我用 SweetAlert2 (Swal) 顯示遊戲載入進度條，若不需要可以自行省略。</p>
+<h3 id="Vue-發送資料給-Unity"><a href="#Vue-發送資料給-Unity" class="headerlink" title="Vue 發送資料給 Unity"></a>Vue 發送資料給 Unity</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs vue">const sendPlayerDataToUnity = () =&gt; {<br>  if (!unityContext.value) return;<br><br>  const playerData = {<br>    action: "GameTurnOn",<br>    msg: { playerName: "player", score: 0 },<br>  };<br><br>  unityContext.value.sendMessage("VueMsgProcessor", "ReceiveMsgFromVue", JSON.stringify(playerData));<br>};<br><br></code></pre></td></tr></tbody></table></figure>
+
+<p>這裡我傳遞玩家暱稱與歷史分數。</p>
+<p>兩邊協定好資料格式就行了！</p>
+<h2 id="Unity-WebGL-端主要程式碼"><a href="#Unity-WebGL-端主要程式碼" class="headerlink" title="Unity WebGL 端主要程式碼"></a>Unity WebGL 端主要程式碼</h2><h3 id="Unity-呼叫-Vue"><a href="#Unity-呼叫-Vue" class="headerlink" title="Unity 呼叫 Vue"></a>Unity 呼叫 Vue</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs unity">[DllImport("__Internal")]<br>static extern void SendMessageToVue(string message);<br><br>public void ProcessSendMessageToVue(string action, object pack) {<br>    var json = JsonConvert.SerializeObject(new MsgPack(action, pack));<br>    SendMessageToVue(json);<br>}<br></code></pre></td></tr></tbody></table></figure>
+
+<p>這段程式讓 Unity 可以從 C# 呼叫網頁端 (Vue) 的 window.SendMessageToVue 函數。</p>
+<h3 id="Unity-接收-Vue-傳來的訊息"><a href="#Unity-接收-Vue-傳來的訊息" class="headerlink" title="Unity 接收 Vue 傳來的訊息"></a>Unity 接收 Vue 傳來的訊息</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs unity">public void ReceiveMsgFromVue(string msgPack) {<br>    var container = JsonConvert.DeserializeObject&lt;MsgPackContainer&gt;(msgPack);<br>    if (msgHandlerTable.TryGetValue(container.action, out var handler)) {<br>        handler.Invoke(container.msg);<br>    }<br>}<br></code></pre></td></tr></tbody></table></figure>
+
+<p>這裡會根據 <code>action</code> 決定觸發哪個遊戲內邏輯，例如開始遊戲、載入玩家資料等。</p>
+<h3 id="Unity-傳送資料到-Vue"><a href="#Unity-傳送資料到-Vue" class="headerlink" title="Unity 傳送資料到 Vue"></a>Unity 傳送資料到 Vue</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs unity">var json = JsonConvert.SerializeObject(new MsgPack("GameFinish", new { score = 100 }));<br>SendMessageToVue(json);<br></code></pre></td></tr></tbody></table></figure>
+
+<p>傳送內容包括：</p>
+<ul>
+<li><p>action：動作名稱，例如 GameFinish</p>
+</li>
+<li><p>msg：可自訂成績、玩家 ID 等附加資訊</p>
+</li>
+</ul>
+<h3 id="Vue-端接收訊息"><a href="#Vue-端接收訊息" class="headerlink" title="Vue 端接收訊息"></a>Vue 端接收訊息</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs vue">unityContext.value.addUnityListener("SendMessageToVue", (message: string) =&gt; {<br>  const data = JSON.parse(message);<br>  if (data.action === "GameFinish") {<br>    console.log("🎯 遊戲結束，成績：", data.msg);<br>  }<br>});<br></code></pre></td></tr></tbody></table></figure>
+
+<p>這樣就完成了 Unity → Vue 的資料傳遞！</p>
+<h2 id="補充、Unity-WebGL-打包設定"><a href="#補充、Unity-WebGL-打包設定" class="headerlink" title="補充、Unity WebGL 打包設定"></a>補充、Unity WebGL 打包設定</h2><p><img src="/vue3-unity-webgl/1745334138859.jpg" srcset="/img/loading.gif" lazyload alt="Build 範例"></p>
+<table>
+<thead>
+<tr>
+<th align="left">項目</th>
+<th align="left">建議設定</th>
+<th align="left">說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Compression Format</td>
+<td align="left">Gzip</td>
+<td align="left">相容性好，瀏覽器通用</td>
+</tr>
+<tr>
+<td align="left">Decompression Fallback</td>
+<td align="left">開啟</td>
+<td align="left">防止老舊瀏覽器問題</td>
+</tr>
+<tr>
+<td align="left">Name Files As Hashes</td>
+<td align="left">開啟</td>
+<td align="left">支援 Cache Control</td>
+</tr>
+<tr>
+<td align="left">Debug Symbols</td>
+<td align="left">Off</td>
+<td align="left">移除 Debug，減少包體</td>
+</tr>
+<tr>
+<td align="left">Enable Exceptions</td>
+<td align="left">None 或 Explicit</td>
+<td align="left">減少例外支援以減小體積</td>
+</tr>
+<tr>
+<td align="left">Code Optimization</td>
+<td align="left">Size</td>
+<td align="left">以體積最小為優先目標</td>
+</tr>
+<tr>
+<td align="left">Max Texture Size</td>
+<td align="left">1024 或以下</td>
+<td align="left">減少貼圖資源，提升初次載入速度</td>
+</tr>
+</tbody></table>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/categories/Unity/">Unity</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/tags/Vue-js/">Vue.js</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Unity/">Unity</a>
+                    
+                      <a class="hover-with-bg" href="/tags/WebGL/">WebGL</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/vue3-unity-webgl/">https://blog.hialanliu.com/vue3-unity-webgl/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/sqlserver-password-expired/">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">SQL Server 密碼過期問題處理</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/nginx-docker-letsencrypt/">
+                        <span class="hidden-mobile">Nginx Docker 常用設置方式</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+              <!-- Comments -->
+              <article class="comments" id="comments" lazyload>
+                
+                  
+                
+                
+  <div class="disqus" style="width:100%">
+    <div id="disqus_thread"></div>
+    
+      <script type="text/javascript">
+        var disqus_config = function() {
+          this.page.url = 'https://blog.hialanliu.com/vue3-unity-webgl/';
+          this.page.identifier = '/vue3-unity-webgl/';
+        };
+        Fluid.utils.loadComments('#disqus_thread', function() {
+          var d = document, s = d.createElement('script');
+          s.src = '//' + 'alanliublog' + '.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', new Date());
+          (d.head || d.body).appendChild(s);
+        });
+      </script>
+    
+    <noscript>Please enable JavaScript to view the comments</noscript>
+  </div>
+
+
+              </article>
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目錄</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            總訪問量 
+            <span id="busuanzi_value_site_pv"></span>
+             次
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            總訪客數 
+            <span id="busuanzi_value_site_uv"></span>
+             人
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  
+    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4/anchor.min.js" ></script>
+  
+  
+    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js" ></script>
+  
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+    <!-- Google Analytics -->
+    <script defer>
+      window.ga = window.ga || function () { (ga.q = ga.q || []).push(arguments) };
+      ga.l = +new Date;
+      ga('create', 'G-RMEY7HCZWR', 'auto');
+      ga('send', 'pageview');
+    </script>
+    <script async src='https://www.google-analytics.com/analytics.js'></script>
+  
+
+  
+    <!-- Google gtag.js -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMEY7HCZWR"></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RMEY7HCZWR');
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/js/boot.js" ></script>
+
+
+</body>
+</html>

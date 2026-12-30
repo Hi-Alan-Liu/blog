@@ -7,8 +7,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/blog/img/favicon.png">
-  <link rel="icon" href="/blog/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
@@ -19,24 +19,24 @@
   <meta name="description" content="Docker 進入容器並進行操作前言Docker container(容器) 運行時，某些時候需要進入容器進行操作，因此紀錄操作方法及過程。 開始一、使用指令進入容器在使用指令前 先使用 ps 查看執行中的容器 1docker ps   使用 exec 進入容器 1docker exec -ti &quot;CONTAINER ID&quot; bash  CONTAINER ID: 為容器的 ID -i : 保持打">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Docker 進入容器並進行操作">
-<meta property="og:url" content="https://hi-alan-liu.github.io/Docker-Container-exec/index.html">
+<meta property="og:url" content="https://blog.hialanliu.com/docker-container-exec/index.html">
 <meta property="og:site_name" content="劉穎｜Alan Liu">
 <meta property="og:description" content="Docker 進入容器並進行操作前言Docker container(容器) 運行時，某些時候需要進入容器進行操作，因此紀錄操作方法及過程。 開始一、使用指令進入容器在使用指令前 先使用 ps 查看執行中的容器 1docker ps   使用 exec 進入容器 1docker exec -ti &quot;CONTAINER ID&quot; bash  CONTAINER ID: 為容器的 ID -i : 保持打">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Docker-Container-exec/1666947455476.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Docker-Container-exec/1666947596442.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Docker-Container-exec/1666949008877.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Docker-Container-exec/1666949218307.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/docker-container-exec/1666947455476.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/docker-container-exec/1666947596442.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/docker-container-exec/1666949008877.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/docker-container-exec/1666949218307.jpg">
 <meta property="og:image" content="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8">
 <meta property="article:published_time" content="2022-10-28T09:34:00.000Z">
-<meta property="article:modified_time" content="2023-11-16T16:25:15.730Z">
+<meta property="article:modified_time" content="2026-04-08T07:19:25.295Z">
 <meta property="article:author" content="Alan Liu">
-<meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Container">
+<meta property="article:tag" content="Docker">
 <meta property="article:tag" content="docker exec">
 <meta property="article:tag" content="vim">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hi-alan-liu.github.io/blog/Docker-Container-exec/1666947455476.jpg">
+<meta name="twitter:image" content="https://blog.hialanliu.com/docker-container-exec/1666947455476.jpg">
   
   <title>Docker 進入容器並進行操作 - 劉穎｜Alan Liu</title>
 
@@ -44,7 +44,7 @@
 
 
   <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
-  <link  rel="stylesheet" href="/blog/lib/hint/hint.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
 
   
     
@@ -68,18 +68,18 @@
 <link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
 
 
-<link  rel="stylesheet" href="/blog/css/main.css" />
+<link  rel="stylesheet" href="/css/main.css" />
 
 <!-- 自定义样式保持在最底部 -->
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
-    var CONFIG = {"hostname":"hi-alan-liu.github.io","root":"/blog/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/blog/local-search.xml"};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
   </script>
-  <script  src="/blog/js/utils.js" ></script>
-  <script  src="/blog/js/color-schema.js" ></script>
-<meta name="generator" content="Hexo 7.1.1">
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 </head>
 
@@ -88,7 +88,7 @@
   <header style="height: 70vh;">
     <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
-    <a class="navbar-brand" href="/blog/">
+    <a class="navbar-brand" href="/">
       <strong>Alan Liu</strong>
     </a>
 
@@ -107,7 +107,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/">
+              <a class="nav-link" href="/">
                 <i class="iconfont icon-home-fill"></i>
                 首頁
               </a>
@@ -119,7 +119,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/archives/">
+              <a class="nav-link" href="/archives/">
                 <i class="iconfont icon-archive-fill"></i>
                 封存
               </a>
@@ -131,7 +131,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/categories/">
+              <a class="nav-link" href="/categories/">
                 <i class="iconfont icon-category-fill"></i>
                 分類
               </a>
@@ -143,7 +143,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/tags/">
+              <a class="nav-link" href="/tags/">
                 <i class="iconfont icon-tags-fill"></i>
                 標籤
               </a>
@@ -155,7 +155,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/about/">
+              <a class="nav-link" href="/about/">
                 <i class="iconfont icon-user-fill"></i>
                 關於
               </a>
@@ -176,7 +176,7 @@
 </nav>
 
     <div class="banner" id="banner" parallax=true
-         style="background: url('/blog/img/default.gif') no-repeat center center;
+         style="background: url('/img/default.gif') no-repeat center center;
            background-size: cover;">
       <div class="full-bg-img">
         <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
@@ -247,18 +247,18 @@
 <h2 id="開始"><a href="#開始" class="headerlink" title="開始"></a>開始</h2><h3 id="一、使用指令進入容器"><a href="#一、使用指令進入容器" class="headerlink" title="一、使用指令進入容器"></a>一、使用指令進入容器</h3><p>在使用指令前 先使用 ps 查看執行中的容器</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs PowerShell-Scripts">docker ps<br></code></pre></td></tr></tbody></table></figure>
 
-<p><img src="/blog/Docker-Container-exec/1666947455476.jpg" srcset="/blog/img/loading.gif" lazyload alt="docker ps 範例"></p>
+<p><img src="/docker-container-exec/1666947455476.jpg" srcset="/img/loading.gif" lazyload alt="docker ps 範例"></p>
 <p>使用 exec 進入容器</p>
 <figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs PowerShell-Scripts">docker exec -ti "CONTAINER ID" bash<br></code></pre></td></tr></tbody></table></figure>
 
 <p><code>CONTAINER ID</code>: 為容器的 ID</p>
 <p><code>-i</code> : 保持打開 STDIN </p>
 <p><code>-t</code> : 分配一個終端</p>
-<p><img src="/blog/Docker-Container-exec/1666947596442.jpg" srcset="/blog/img/loading.gif" lazyload alt="docker exec 範例"></p>
+<p><img src="/docker-container-exec/1666947596442.jpg" srcset="/img/loading.gif" lazyload alt="docker exec 範例"></p>
 <p>這樣就成功進入容器囉!</p>
 <h3 id="二、對容器終端進行操作"><a href="#二、對容器終端進行操作" class="headerlink" title="二、對容器終端進行操作"></a>二、對容器終端進行操作</h3><p>進入容器後發現輸入 <code>vim</code> 無法進行操作</p>
 <p>也無法使用 <code>apt-get</code> 進行安裝</p>
-<p><img src="/blog/Docker-Container-exec/1666949008877.jpg" srcset="/blog/img/loading.gif" lazyload alt="無法正常使用指令"></p>
+<p><img src="/docker-container-exec/1666949008877.jpg" srcset="/img/loading.gif" lazyload alt="無法正常使用指令"></p>
 <p><code>ls</code>: 列出當前目錄所有檔案</p>
 <p><code>cd</code>: 進入資料夾</p>
 <p><code>vim</code>: 編輯檔案</p>
@@ -266,11 +266,11 @@
 <p>這是由於 <code>apt-get</code> 未更新造成，所以我們應先執行以下指令</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">apt-get update<br></code></pre></td></tr></tbody></table></figure>
 
-<p><img src="/blog/Docker-Container-exec/1666949218307.jpg" srcset="/blog/img/loading.gif" lazyload alt="更新並安裝範例"></p>
+<p><img src="/docker-container-exec/1666949218307.jpg" srcset="/img/loading.gif" lazyload alt="更新並安裝範例"></p>
 <p>執行並同意安裝 <code>vim</code> 之後</p>
 <p>就可以開始編輯容器的檔案囉 !</p>
 <p>今天的教學就到此</p>
-<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/blog/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
+<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
 <p>參考</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.docker.com/engine/reference/commandline/exec/">docker exec</a></li>
@@ -285,7 +285,7 @@
                   <div class="post-meta mr-3">
                     <i class="iconfont icon-category"></i>
                     
-                      <a class="hover-with-bg" href="/blog/categories/Docker/">Docker</a>
+                      <a class="hover-with-bg" href="/categories/Docker/">Docker</a>
                     
                   </div>
                 
@@ -293,22 +293,22 @@
                   <div class="post-meta">
                     <i class="iconfont icon-tags"></i>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Docker/">Docker</a>
+                      <a class="hover-with-bg" href="/tags/Docker/">Docker</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Container/">Container</a>
+                      <a class="hover-with-bg" href="/tags/Container/">Container</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/docker-exec/">docker exec</a>
+                      <a class="hover-with-bg" href="/tags/docker-exec/">docker exec</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/vim/">vim</a>
+                      <a class="hover-with-bg" href="/tags/vim/">vim</a>
                     
                   </div>
                 
               </div>
               
                 <p class="note note-warning">
-                  <strong>本文作者: </strong><a href="/blog/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
-                  <strong>本文連結: </strong><a href="https://hi-alan-liu.github.io/blog/Docker-Container-exec/">https://hi-alan-liu.github.io/blog/Docker-Container-exec/</a> <br>
-                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/docker-container-exec/">https://blog.hialanliu.com/docker-container-exec/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
                 </p>
               
               
@@ -316,7 +316,7 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/blog/IIS-Server-Certificate/">
+                      <a href="/iis-server-certificate/">
                         <i class="iconfont icon-arrowleft"></i>
                         <span class="hidden-mobile">IIS Server Certificate 憑證更新</span>
                         <span class="visible-mobile">上一篇</span>
@@ -326,7 +326,7 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/blog/Docker-hub-Images-push/">
+                      <a href="/docker-hub-images-push/">
                         <span class="hidden-mobile">Docker 生成 Images 並更新至 Docker Hub</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
@@ -349,8 +349,8 @@
     
       <script type="text/javascript">
         var disqus_config = function() {
-          this.page.url = 'https://hi-alan-liu.github.io/Docker-Container-exec/';
-          this.page.identifier = '/blog/Docker-Container-exec/';
+          this.page.url = 'https://blog.hialanliu.com/docker-container-exec/';
+          this.page.identifier = '/docker-container-exec/';
         };
         Fluid.utils.loadComments('#disqus_thread', function() {
           var d = document, s = d.createElement('script');
@@ -472,18 +472,18 @@
 
 <script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
 <script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
-<script  src="/blog/js/events.js" ></script>
-<script  src="/blog/js/plugins.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
 
 <!-- Plugins -->
 
 
-  <script  src="/blog/js/local-search.js" ></script>
+  <script  src="/js/local-search.js" ></script>
 
 
 
   
-    <script  src="/blog/js/img-lazyload.js" ></script>
+    <script  src="/js/img-lazyload.js" ></script>
   
 
 
@@ -569,7 +569,7 @@
 
 
 <!-- 主题的启动项 保持在最底部 -->
-<script  src="/blog/js/boot.js" ></script>
+<script  src="/js/boot.js" ></script>
 
 
 </body>

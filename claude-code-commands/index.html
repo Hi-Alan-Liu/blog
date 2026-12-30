@@ -1,0 +1,642 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="在終端機裡寫程式時，還要切到瀏覽器問 AI？Claude Code 讓你直接在 CLI 中與 AI 協作，完成撰寫、除錯、重構等軟體工程任務。這篇文章整理了我常用的指令與設定方式，方便日後快速查閱。">
+  <meta name="author" content="Alan Liu">
+  <meta name="keywords" content="">
+  <meta name="description" content="在終端機裡寫程式時，還要切到瀏覽器問 AI？Claude Code 讓你直接在 CLI 中與 AI 協作，完成撰寫、除錯、重構等軟體工程任務。這篇文章整理了我常用的指令與設定方式，方便日後快速查閱。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code 常用指令教學">
+<meta property="og:url" content="https://blog.hialanliu.com/claude-code-commands/index.html">
+<meta property="og:site_name" content="劉穎｜Alan Liu">
+<meta property="og:description" content="在終端機裡寫程式時，還要切到瀏覽器問 AI？Claude Code 讓你直接在 CLI 中與 AI 協作，完成撰寫、除錯、重構等軟體工程任務。這篇文章整理了我常用的指令與設定方式，方便日後快速查閱。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-03-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T09:55:54.723Z">
+<meta property="article:author" content="Alan Liu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Anthropic">
+<meta property="article:tag" content="CLI">
+<meta property="article:tag" content="Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+  
+  <title>Claude Code 常用指令教學 - 劉穎｜Alan Liu</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.css" />
+  
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Alan Liu</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首頁
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                封存
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分類
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                標籤
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                關於
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/img/default.gif') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="Claude Code 常用指令教學">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2026-03-24 12:00" pubdate>
+        2026年3月24日 中午
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      2.1k 字
+    </span>
+  
+
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      6 分钟
+    </span>
+  
+
+  
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">Claude Code 常用指令教學</h1>
+            
+            <div class="markdown-body">
+              <p>在終端機裡寫程式時，還要切到瀏覽器問 AI？Claude Code 讓你直接在 CLI 中與 AI 協作，完成撰寫、除錯、重構等軟體工程任務。這篇文章整理了我常用的指令與設定方式，方便日後快速查閱。</p>
+<span id="more"></span>
+
+<p>Claude Code 是 Anthropic 推出的官方命令列工具，在專案目錄下輸入 <code>claude</code> 即可啟動互動式對話，Claude 會自動偵測所在的 Git 專案與環境資訊。輸入 <code>/exit</code>、按 <code>Ctrl + D</code>，或連按兩次 <code>Ctrl + C</code> 即可離開。</p>
+<hr>
+<h2 id="對話內指令"><a href="#對話內指令" class="headerlink" title="對話內指令"></a>對話內指令</h2><p>這些指令在 Claude Code 互動介面中使用，以 <code>/</code> 開頭。</p>
+<h3 id="resume-—-恢復先前的對話"><a href="#resume-—-恢復先前的對話" class="headerlink" title="/resume — 恢復先前的對話"></a>/resume — 恢復先前的對話</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">/resume<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>恢復上一次中斷的對話，Claude 會保留先前的上下文與記憶</li>
+<li>可以從歷史對話清單中選擇要恢復哪一個</li>
+<li>適合長時間任務中途需要離開再回來，但不想重新描述背景的情境</li>
+</ul>
+<h3 id="clear-—-清除對話紀錄"><a href="#clear-—-清除對話紀錄" class="headerlink" title="/clear — 清除對話紀錄"></a>/clear — 清除對話紀錄</h3><figure class="highlight arduino"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs arduino">/clear<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>清除目前的對話歷史，重新開始</li>
+<li>適合話題切換或上下文過於冗長時使用</li>
+<li>例如：從除錯切換到寫新功能時，清除舊的對話避免混淆</li>
+</ul>
+<h3 id="compact-—-壓縮對話上下文"><a href="#compact-—-壓縮對話上下文" class="headerlink" title="/compact — 壓縮對話上下文"></a>/compact — 壓縮對話上下文</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">/compact<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>將對話歷史進行摘要壓縮，釋放上下文空間（context window，即 AI 一次能記住的資訊量）</li>
+<li>適合長時間工作，避免對話過長導致 AI 遺忘早期內容</li>
+<li>可搭配提示詞使用，指定保留重點，例如：</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">/compact 保留所有架構決策與已修改的檔案清單<br></code></pre></td></tr></tbody></table></figure>
+
+<h3 id="model-—-切換模型"><a href="#model-—-切換模型" class="headerlink" title="/model — 切換模型"></a>/model — 切換模型</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">/model<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>切換使用的 Claude 模型（如 Opus、Sonnet、Haiku）</li>
+<li>Opus 最強大、Sonnet 平衡、Haiku 最快速，依任務複雜度選擇</li>
+<li>例如：複雜的架構重構用 Opus，簡單的格式修正用 Haiku 即可</li>
+</ul>
+<h3 id="fast-—-快速模式"><a href="#fast-—-快速模式" class="headerlink" title="/fast — 快速模式"></a>/fast — 快速模式</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">/fast<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>切換快速輸出模式：使用相同模型，但輸出速度更快</li>
+<li><strong>費用較高</strong>，且只支援部分模型，需要趕時間時再開，平常保持關閉即可</li>
+</ul>
+<hr>
+<h2 id="CLI-啟動參數"><a href="#CLI-啟動參數" class="headerlink" title="CLI 啟動參數"></a>CLI 啟動參數</h2><p>這些參數在終端機啟動 Claude Code 時使用，適合自動化或延續特定對話。</p>
+<h3 id="claude-–resume-—-直接恢復指定對話"><a href="#claude-–resume-—-直接恢復指定對話" class="headerlink" title="claude –resume — 直接恢復指定對話"></a>claude –resume — 直接恢復指定對話</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">claude --resume &lt;session-id&gt;<br></code></pre></td></tr></tbody></table></figure>
+
+<p><strong>實際範例：</strong></p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">claude --resume da02b0e2-844b-4ed8-8d16-c57a32e3ba92<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>離開對話時，終端機會顯示 <code>Resume this session with: claude --resume da02b0e2-...</code></li>
+<li>複製該指令即可隨時回到該對話，上下文完整保留</li>
+<li>適合長時間任務中途需要離開再回來的情境</li>
+</ul>
+<h3 id="claude-–dangerously-skip-permissions-—-跳過權限確認"><a href="#claude-–dangerously-skip-permissions-—-跳過權限確認" class="headerlink" title="claude –dangerously-skip-permissions — 跳過權限確認"></a>claude –dangerously-skip-permissions — 跳過權限確認</h3><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">claude --dangerously-skip-permissions<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>加上此參數後，所有檔案編輯、Shell 指令都會自動執行，不再逐一詢問確認</li>
+<li><strong>適用場景</strong>：自動化腳本、CI/CD 整合、或完全信任 Claude 操作的情境</li>
+<li><strong>注意</strong>：如同名稱所示，這是「危險的」— Claude 可以不經確認直接修改檔案和執行指令，請確保了解風險後再使用</li>
+<li>可與 <code>--resume</code> 組合使用：</li>
+</ul>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">claude --dangerously-skip-permissions --resume da02b0e2-844b-4ed8-8d16-c57a32e3ba92<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li><strong>比較安全的替代做法</strong>：在對話中按 <code>Shift + Tab</code> 切換模式，或啟動時用 <code>--permission-mode</code> 指定，例如 <code>claude --permission-mode acceptEdits</code>（只自動接受檔案編輯，執行指令仍會詢問）、<code>--permission-mode plan</code>（只規劃、不動手）</li>
+</ul>
+<hr>
+<h2 id="Skill-技能系統"><a href="#Skill-技能系統" class="headerlink" title="Skill 技能系統"></a>Skill 技能系統</h2><p>Skill 是 Claude Code 的專業化工作流程，以 <code>/</code> 加上技能名稱呼叫，能針對特定任務提供完整的操作步驟。</p>
+<p><strong>常用內建指令：</strong></p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/code-review</code></td>
+<td>對目前的變更進行 code review（舊名 <code>/review</code>）</td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>查看使用說明</td>
+</tr>
+</tbody></table>
+<p>除了內建指令，也可以自己寫 Skill，或安裝第三方技能套件來擴充功能，例如 <a href="/claude-code-gstack/" title="gstack 多角色開發工作流程">gstack 工作流程</a>。</p>
+<hr>
+<h2 id="記憶與設定"><a href="#記憶與設定" class="headerlink" title="記憶與設定"></a>記憶與設定</h2><h3 id="記憶系統"><a href="#記憶系統" class="headerlink" title="記憶系統"></a>記憶系統</h3><p>Claude Code 支援持久化的記憶系統，能在不同對話間保留重要資訊。</p>
+<figure class="highlight armasm"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs armasm">請記住：這個專案使用 Tailwind CSS <span class="hljs-built_in">v4</span><br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>Claude 會將資訊儲存到 <code>~/.claude/projects/&lt;project&gt;/memory/</code> 目錄</li>
+<li>每則記憶是一個檔案，並由 <code>MEMORY.md</code> 索引統一列出</li>
+<li>未來的對話會自動載入相關記憶；輸入 <code>/memory</code> 可以查看與編輯</li>
+</ul>
+<h3 id="CLAUDE-md-—-專案指令檔"><a href="#CLAUDE-md-—-專案指令檔" class="headerlink" title="CLAUDE.md — 專案指令檔"></a>CLAUDE.md — 專案指令檔</h3><p>在專案根目錄建立 <code>CLAUDE.md</code>，Claude 每次啟動都會自動讀取，等同於專案層級的持久化指令。</p>
+<figure class="highlight markdown"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs markdown"><span class="hljs-section"># CLAUDE.md</span><br><span class="hljs-section">## 開發規範</span><br><span class="hljs-bullet">-</span> 使用 TypeScript strict mode<br><span class="hljs-bullet">-</span> 測試框架使用 Vitest<br><span class="hljs-bullet">-</span> Commit message 使用英文<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li>適合放置編碼規範、架構決策、開發注意事項</li>
+<li>全域設定可放在 <code>~/.claude/CLAUDE.md</code></li>
+</ul>
+<hr>
+<h2 id="延伸閱讀"><a href="#延伸閱讀" class="headerlink" title="延伸閱讀"></a>延伸閱讀</h2><p>想了解如何用 gstack 技能套件打造多角色審查與開發工作流程，請參考：<br>👉 <a href="/claude-code-gstack/" title="gstack 多角色開發工作流程">gstack 多角色開發工作流程</a></p>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/categories/Tool/">Tool</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/tags/Claude-Code/">Claude Code</a>
+                    
+                      <a class="hover-with-bg" href="/tags/AI/">AI</a>
+                    
+                      <a class="hover-with-bg" href="/tags/CLI/">CLI</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Anthropic/">Anthropic</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/claude-code-commands/">https://blog.hialanliu.com/claude-code-commands/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/claude-code-gstack/">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">gstack 多角色開發工作流程</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/sqlserver-password-expired/">
+                        <span class="hidden-mobile">SQL Server 密碼過期問題處理</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+              <!-- Comments -->
+              <article class="comments" id="comments" lazyload>
+                
+                  
+                
+                
+  <div class="disqus" style="width:100%">
+    <div id="disqus_thread"></div>
+    
+      <script type="text/javascript">
+        var disqus_config = function() {
+          this.page.url = 'https://blog.hialanliu.com/claude-code-commands/';
+          this.page.identifier = '/claude-code-commands/';
+        };
+        Fluid.utils.loadComments('#disqus_thread', function() {
+          var d = document, s = d.createElement('script');
+          s.src = '//' + 'alanliublog' + '.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', new Date());
+          (d.head || d.body).appendChild(s);
+        });
+      </script>
+    
+    <noscript>Please enable JavaScript to view the comments</noscript>
+  </div>
+
+
+              </article>
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目錄</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            總訪問量 
+            <span id="busuanzi_value_site_pv"></span>
+             次
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            總訪客數 
+            <span id="busuanzi_value_site_uv"></span>
+             人
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  
+    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4/anchor.min.js" ></script>
+  
+  
+    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js" ></script>
+  
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+    <!-- Google Analytics -->
+    <script defer>
+      window.ga = window.ga || function () { (ga.q = ga.q || []).push(arguments) };
+      ga.l = +new Date;
+      ga('create', 'G-RMEY7HCZWR', 'auto');
+      ga('send', 'pageview');
+    </script>
+    <script async src='https://www.google-analytics.com/analytics.js'></script>
+  
+
+  
+    <!-- Google gtag.js -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMEY7HCZWR"></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RMEY7HCZWR');
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/js/boot.js" ></script>
+
+
+</body>
+</html>

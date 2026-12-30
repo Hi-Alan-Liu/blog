@@ -1,0 +1,767 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="gstack 是 Claude Code 的第三方技能擴充套件，提供從構想到部署的完整開發工作流程。本篇整理了 gstack 的核心技能與多角色審查機制，適合想讓 AI 模擬團隊協作的開發者。
+
+本篇為 Claude Code 常用指令教學 的進階篇，建議先熟悉 Claude Code 基本操作後再閱讀。
+">
+  <meta name="author" content="Alan Liu">
+  <meta name="keywords" content="">
+  <meta name="description" content="gstack 是 Claude Code 的第三方技能擴充套件，提供從構想到部署的完整開發工作流程。本篇整理了 gstack 的核心技能與多角色審查機制，適合想讓 AI 模擬團隊協作的開發者。  本篇為 Claude Code 常用指令教學 的進階篇，建議先熟悉 Claude Code 基本操作後再閱讀。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="gstack 多角色開發工作流程">
+<meta property="og:url" content="https://blog.hialanliu.com/claude-code-gstack/index.html">
+<meta property="og:site_name" content="劉穎｜Alan Liu">
+<meta property="og:description" content="gstack 是 Claude Code 的第三方技能擴充套件，提供從構想到部署的完整開發工作流程。本篇整理了 gstack 的核心技能與多角色審查機制，適合想讓 AI 模擬團隊協作的開發者。  本篇為 Claude Code 常用指令教學 的進階篇，建議先熟悉 Claude Code 基本操作後再閱讀。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-03-24T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-16T16:00:00.000Z">
+<meta property="article:author" content="Alan Liu">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Workflow">
+<meta property="article:tag" content="gstack">
+<meta name="twitter:card" content="summary_large_image">
+  
+  <title>gstack 多角色開發工作流程 - 劉穎｜Alan Liu</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.css" />
+  
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Alan Liu</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首頁
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                封存
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分類
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                標籤
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                關於
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/img/default.gif') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="gstack 多角色開發工作流程">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2026-03-24 13:00" pubdate>
+        2026年3月24日 下午
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      2.6k 字
+    </span>
+  
+
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      8 分钟
+    </span>
+  
+
+  
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">gstack 多角色開發工作流程</h1>
+            
+            <div class="markdown-body">
+              <p>gstack 是 Claude Code 的第三方技能擴充套件，提供從構想到部署的完整開發工作流程。本篇整理了 gstack 的核心技能與多角色審查機制，適合想讓 AI 模擬團隊協作的開發者。</p>
+<blockquote>
+<p>本篇為 <a href="/claude-code-commands/" title="Claude Code 常用指令教學">Claude Code 常用指令教學</a> 的進階篇，建議先熟悉 Claude Code 基本操作後再閱讀。</p>
+</blockquote>
+<span id="more"></span>
+
+<hr>
+<h2 id="技能總覽"><a href="#技能總覽" class="headerlink" title="技能總覽"></a>技能總覽</h2><p>以下依開發階段整理常用技能，完整清單可輸入 <code>/gstack</code> 查看。</p>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>指令</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>構想</td>
+<td><code>/office-hours</code></td>
+<td>YC 風格腦力激盪（Startup 模式）或 design thinking 發想（Builder 模式）</td>
+</tr>
+<tr>
+<td>審查計畫</td>
+<td><code>/plan-ceo-review</code></td>
+<td>CEO 視角審視範圍與策略方向</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/plan-eng-review</code></td>
+<td>工程主管視角審查架構、資料流與測試</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/plan-design-review</code></td>
+<td>設計師視角評估 UI/UX</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/autoplan</code></td>
+<td>一鍵執行 CEO + Eng + Design + DX 所有審查</td>
+</tr>
+<tr>
+<td>設計</td>
+<td><code>/design-consultation</code></td>
+<td>建立設計系統（字體、顏色、間距）</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/design-shotgun</code></td>
+<td>產生多個設計變體並比較</td>
+</tr>
+<tr>
+<td>測試與審查</td>
+<td><code>/investigate</code></td>
+<td>系統化除錯，找出根本原因</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/qa</code> / <code>/qa-only</code></td>
+<td>QA 測試並修復 Bug／只產出報告</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/review</code></td>
+<td>PR 上線前的多專家程式碼審查</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/codex</code></td>
+<td>請 OpenAI Codex 提供第二意見</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/design-review</code></td>
+<td>視覺 QA，找出設計不一致</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/health</code></td>
+<td>整合 linter、型別檢查、測試，算出 0-10 品質分數</td>
+</tr>
+<tr>
+<td>安全</td>
+<td><code>/cso</code></td>
+<td>安全長模式：secrets 掃描、供應鏈、OWASP、威脅建模</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/careful</code> / <code>/freeze</code> / <code>/guard</code></td>
+<td>破壞性指令警告／限制編輯目錄／兩者合併</td>
+</tr>
+<tr>
+<td>部署</td>
+<td><code>/ship</code></td>
+<td>完整上版流程（測試、版本號、PR）</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/land-and-deploy</code></td>
+<td>合併 PR 並驗證生產環境</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/canary</code></td>
+<td>部署後監控</td>
+</tr>
+<tr>
+<td>輔助</td>
+<td><code>/browse</code></td>
+<td>無頭瀏覽器，用於 QA 與資料擷取</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/checkpoint</code></td>
+<td>儲存／恢復工作狀態</td>
+</tr>
+<tr>
+<td>收尾</td>
+<td><code>/document-release</code></td>
+<td>上版後自動更新文件</td>
+</tr>
+<tr>
+<td></td>
+<td><code>/retro</code></td>
+<td>每週工程回顧</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="實戰：開發前的多角色計畫審查"><a href="#實戰：開發前的多角色計畫審查" class="headerlink" title="實戰：開發前的多角色計畫審查"></a>實戰：開發前的多角色計畫審查</h2><p>gstack 的核心價值是<strong>多角色審查</strong>：讓 AI 從不同專業角度審視計畫，模擬真實團隊的 review。適合在寫程式之前確保方向正確：</p>
+<figure class="highlight"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">構想 → 策略審查 → 架構審查 → 設計審查 → 開始實作<br></code></pre></td></tr></tbody></table></figure>
+
+<ul>
+<li><strong><code>/office-hours</code></strong>：Startup 模式由 Claude 扮演 YC Partner，用六個問題檢驗需求是否真實；Builder 模式適合 side project，聚焦快速驗證。</li>
+<li><strong><code>/plan-ceo-review</code></strong>：挑戰前提假設與範圍，有四種模式 —— 放大機會（SCOPE EXPANSION）、選擇性擴展、鎖定範圍嚴格審查（HOLD SCOPE）、砍到最小可行版本（SCOPE REDUCTION）。</li>
+<li><strong><code>/plan-eng-review</code></strong>：審查架構、邊界情況、測試策略與效能，每項給 0-10 分與改善建議。</li>
+<li><strong><code>/plan-design-review</code></strong>：審查視覺層級、互動與無障礙，說明「做到什麼才算 10 分」。</li>
+<li><strong><code>/autoplan</code></strong>：自動跑完所有審查，只把需要你決定的「品味問題」集中呈現。</li>
+</ul>
+<p>審查可以迭代：每輪審查後修改計畫，再跑下一輪。計畫檔底部會自動加上 <strong>GSTACK REVIEW REPORT</strong> 表格，追蹤每個審查的次數與發現。</p>
+<hr>
+<h2 id="重點技能"><a href="#重點技能" class="headerlink" title="重點技能"></a>重點技能</h2><ul>
+<li><strong><code>/review</code></strong>：派出多位「專家」審查 diff，涵蓋測試、可維護性、安全、效能、資料庫遷移、API 介面、設計與 Red Team。前一次已跳過的 finding，下次不會重複出現。</li>
+<li><strong><code>/cso</code></strong>：Daily 模式快速掃描（信心門檻 8/10），Comprehensive 模式做月度深度審計（門檻 2/10，寧可誤報）。</li>
+<li><strong><code>/codex</code></strong>：三種模式 —— Code Review（給 pass/fail）、Challenge（對抗找漏洞）、Consult（來回討論）。</li>
+<li><strong><code>/browse</code> 資料擷取</strong>：除了點擊測試，也能用 <code>data</code> 取得 JSON-LD 等結構化資料、<code>scrape</code> 批次下載圖片、<code>network --capture</code> 攔截 API 回應。</li>
+<li><strong>Team Mode</strong>：執行 <code>./setup --team</code> 後，每次啟動 Claude Code 會在背景自動同步 gstack 版本，團隊不再需要各自更新。</li>
+</ul>
+<hr>
+<h2 id="我的實踐：用-loop-打造多角色輪循迭代"><a href="#我的實踐：用-loop-打造多角色輪循迭代" class="headerlink" title="我的實踐：用 /loop 打造多角色輪循迭代"></a>我的實踐：用 /loop 打造多角色輪循迭代</h2><blockquote>
+<p>這是我利用 <code>/loop</code> 搭配提示詞設計的<strong>自訂工作流程</strong>，不是 gstack 內建功能。</p>
+</blockquote>
+<p>計畫審查用在開發前；<strong>輪循迭代則用於開發中的持續改進</strong>。四個角色排成迴圈，每半小時輪換一次，每輪只做一件事：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>關注重點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Architect</strong></td>
+<td>目錄結構、元件切分、耦合程度</td>
+</tr>
+<tr>
+<td><strong>Developer</strong></td>
+<td>邏輯簡潔度、重複程式碼</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>命名語意、邏輯漏洞、專案慣例</td>
+</tr>
+<tr>
+<td><strong>QA</strong></td>
+<td>異常處理、邊界情況、使用流程</td>
+</tr>
+</tbody></table>
+<p>每輪的步驟：</p>
+<ol>
+<li>從 <code>ITERATION_LOG.md</code> 讀取上一輪的角色，輪到下一個角色</li>
+<li>以該角色的視角列出改進項目，只實作優先度最高的一項</li>
+<li>確認 Dev Server 沒有錯誤、功能正常</li>
+<li>把角色、改動檔案、下輪建議寫入 <code>ITERATION_LOG.md</code></li>
+</ol>
+<p>用 <code>/loop</code> 自動排程：</p>
+<figure class="highlight ada"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ada">/<span class="hljs-keyword">loop</span> <span class="hljs-number">30</span>m 執行多角色輪循迭代<br></code></pre></td></tr></tbody></table></figure>
+
+<p>實際四輪接力改進同一個功能（config 環境變數管理）的例子：</p>
+<table>
+<thead>
+<tr>
+<th>輪次</th>
+<th>角色</th>
+<th>改進內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>#1</td>
+<td>Architect</td>
+<td>將 config 從硬編碼改為環境變數讀取</td>
+</tr>
+<tr>
+<td>#2</td>
+<td>Developer</td>
+<td>為 config 加上 zod schema 驗證</td>
+</tr>
+<tr>
+<td>#3</td>
+<td>Reviewer</td>
+<td>改善錯誤訊息，提示缺少哪個環境變數</td>
+</tr>
+<tr>
+<td>#4</td>
+<td>QA</td>
+<td>修正缺少 DATABASE_URL 時 server 靜默失敗的問題</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>每輪只做一件事，做完、做好、記錄清楚。</strong> 角色分離避免單一視角的盲點，小步改進讓風險可控、容易回溯。</p>
+</blockquote>
+<hr>
+<h2 id="完整生命週期"><a href="#完整生命週期" class="headerlink" title="完整生命週期"></a>完整生命週期</h2><figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs bash">/office-hours          <span class="hljs-comment"># 1. 驗證想法</span><br>                       <span class="hljs-comment"># 2. 進入 Plan Mode 撰寫計畫</span><br>/autoplan              <span class="hljs-comment"># 3. 多角色審查</span><br>/loop 30m 執行多角色輪循迭代   <span class="hljs-comment"># 4. 實作 + 輪循迭代</span><br>/qa                    <span class="hljs-comment"># 5. 功能、視覺、安全、品質檢查</span><br>/design-review<br>/cso<br>/health<br>/ship                  <span class="hljs-comment"># 6. 建立 PR、合併部署、監控</span><br>/land-and-deploy<br>/canary<br>/document-release      <span class="hljs-comment"># 7. 更新文件、每週回顧</span><br>/retro<br></code></pre></td></tr></tbody></table></figure>
+
+<hr>
+<h2 id="延伸閱讀"><a href="#延伸閱讀" class="headerlink" title="延伸閱讀"></a>延伸閱讀</h2><ul>
+<li>還不熟 Claude Code 基本操作？👉 <a href="/claude-code-commands/" title="Claude Code 常用指令教學">Claude Code 常用指令教學</a></li>
+<li>想了解 Skill 是什麼、怎麼自己寫？👉 <a href="/claude-skills-and-docs/" title="Claude Skill 與 Claude Docs 觀念整理：一個管「怎麼做」，一個管「做出來的東西」">Claude Skill 與 Claude Docs 觀念整理</a></li>
+</ul>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/categories/Tool/">Tool</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/tags/Claude-Code/">Claude Code</a>
+                    
+                      <a class="hover-with-bg" href="/tags/AI/">AI</a>
+                    
+                      <a class="hover-with-bg" href="/tags/gstack/">gstack</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Workflow/">Workflow</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/claude-code-gstack/">https://blog.hialanliu.com/claude-code-gstack/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/claude-code-for-designers/">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">給美編的 Claude Code 教學：從參考圖到 Illustrator .ai 與 PNG</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/claude-code-commands/">
+                        <span class="hidden-mobile">Claude Code 常用指令教學</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+              <!-- Comments -->
+              <article class="comments" id="comments" lazyload>
+                
+                  
+                
+                
+  <div class="disqus" style="width:100%">
+    <div id="disqus_thread"></div>
+    
+      <script type="text/javascript">
+        var disqus_config = function() {
+          this.page.url = 'https://blog.hialanliu.com/claude-code-gstack/';
+          this.page.identifier = '/claude-code-gstack/';
+        };
+        Fluid.utils.loadComments('#disqus_thread', function() {
+          var d = document, s = d.createElement('script');
+          s.src = '//' + 'alanliublog' + '.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', new Date());
+          (d.head || d.body).appendChild(s);
+        });
+      </script>
+    
+    <noscript>Please enable JavaScript to view the comments</noscript>
+  </div>
+
+
+              </article>
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目錄</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            總訪問量 
+            <span id="busuanzi_value_site_pv"></span>
+             次
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            總訪客數 
+            <span id="busuanzi_value_site_uv"></span>
+             人
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  
+    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4/anchor.min.js" ></script>
+  
+  
+    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js" ></script>
+  
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+    <!-- Google Analytics -->
+    <script defer>
+      window.ga = window.ga || function () { (ga.q = ga.q || []).push(arguments) };
+      ga.l = +new Date;
+      ga('create', 'G-RMEY7HCZWR', 'auto');
+      ga('send', 'pageview');
+    </script>
+    <script async src='https://www.google-analytics.com/analytics.js'></script>
+  
+
+  
+    <!-- Google gtag.js -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMEY7HCZWR"></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RMEY7HCZWR');
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/js/boot.js" ></script>
+
+
+</body>
+</html>

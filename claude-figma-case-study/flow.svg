@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+  <rect width="960" height="250" rx="16" fill="#F7F3EE"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B8A99A"/></marker>
+  </defs>
+  <g stroke="#B8A99A" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="188" y1="110" x2="208" y2="110"/>
+    <line x1="372" y1="110" x2="392" y2="110"/>
+    <line x1="556" y1="110" x2="576" y2="110"/>
+    <line x1="740" y1="110" x2="760" y2="110"/>
+  </g>
+  <g>
+    <rect x="28" y="40" width="160" height="140" rx="14" fill="#FFFFFF" stroke="#E3D6C6" stroke-width="2"/>
+    <circle cx="108" cy="72" r="18" fill="#D97757"/><text x="108" y="79" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="108" y="122" font-size="20" font-weight="700" fill="#221E2F" text-anchor="middle">擷取網頁</text>
+    <text x="108" y="150" font-size="14" fill="#6A6478" text-anchor="middle">網址 → 可編輯圖層</text>
+  </g>
+  <g>
+    <rect x="212" y="40" width="160" height="140" rx="14" fill="#FFFFFF" stroke="#E3D6C6" stroke-width="2"/>
+    <circle cx="292" cy="72" r="18" fill="#D97757"/><text x="292" y="79" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="292" y="122" font-size="20" font-weight="700" fill="#221E2F" text-anchor="middle">拆解</text>
+    <text x="292" y="150" font-size="14" fill="#6A6478" text-anchor="middle">Tokens・樣式・元件</text>
+  </g>
+  <g>
+    <rect x="396" y="40" width="160" height="140" rx="14" fill="#FFFFFF" stroke="#E3D6C6" stroke-width="2"/>
+    <circle cx="476" cy="72" r="18" fill="#D97757"/><text x="476" y="79" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="476" y="122" font-size="20" font-weight="700" fill="#221E2F" text-anchor="middle">動畫</text>
+    <text x="476" y="150" font-size="14" fill="#6A6478" text-anchor="middle">輪播・淡入・漂浮</text>
+  </g>
+  <g>
+    <rect x="580" y="40" width="160" height="140" rx="14" fill="#FFFFFF" stroke="#E3D6C6" stroke-width="2"/>
+    <circle cx="660" cy="72" r="18" fill="#D97757"/><text x="660" y="79" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="660" y="122" font-size="20" font-weight="700" fill="#221E2F" text-anchor="middle">Hover</text>
+    <text x="660" y="150" font-size="14" fill="#6A6478" text-anchor="middle">變體＋原型互動</text>
+  </g>
+  <g>
+    <rect x="764" y="40" width="168" height="140" rx="14" fill="#FBEDE5" stroke="#D97757" stroke-width="2"/>
+    <circle cx="848" cy="72" r="18" fill="#D97757"/><text x="848" y="79" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text x="848" y="122" font-size="20" font-weight="700" fill="#221E2F" text-anchor="middle">Mobile 版</text>
+    <text x="848" y="150" font-size="14" fill="#6A6478" text-anchor="middle">共用同一套元件</text>
+  </g>
+  <text x="480" y="222" font-size="15" fill="#6A6478" text-anchor="middle">每一步只對應一句指令，做完都請 Claude 截圖驗收</text>
+</svg>

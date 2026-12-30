@@ -7,8 +7,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/blog/img/favicon.png">
-  <link rel="icon" href="/blog/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
@@ -19,25 +19,25 @@
   <meta name="description" content="使用 Chrome 查看手機網頁 Console Log前言因案子使用者都使用手機開啟頁面，而手機上有一些意想不到的問題。 此教學是方便查看手機頁面 Console 開始第一步、進入手機設定 [Android]# 如果已開啟 USB 偵錯，可跳過此步驟。 點我跳至第二步 1. 啟動開發者模式手機進入設定 &gt; 關於本機 &gt; 版本資訊 點擊版本號碼 10 下，即可啟動開發者模式  開啟後接">
 <meta property="og:type" content="article">
 <meta property="og:title" content="使用 Chrome 查看手機網頁 Console Log">
-<meta property="og:url" content="https://hi-alan-liu.github.io/Chrome-Mobile-Console-Log/index.html">
+<meta property="og:url" content="https://blog.hialanliu.com/chrome-mobile-console-log/index.html">
 <meta property="og:site_name" content="劉穎｜Alan Liu">
 <meta property="og:description" content="使用 Chrome 查看手機網頁 Console Log前言因案子使用者都使用手機開啟頁面，而手機上有一些意想不到的問題。 此教學是方便查看手機頁面 Console 開始第一步、進入手機設定 [Android]# 如果已開啟 USB 偵錯，可跳過此步驟。 點我跳至第二步 1. 啟動開發者模式手機進入設定 &gt; 關於本機 &gt; 版本資訊 點擊版本號碼 10 下，即可啟動開發者模式  開啟後接">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/186185.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/186187.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/186188.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/186184.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/1701015276776.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/1701015300744.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/186185.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/186187.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/186188.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/186184.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/1701015276776.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/1701015300744.jpg">
 <meta property="og:image" content="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8">
 <meta property="article:published_time" content="2023-11-27T04:22:00.000Z">
-<meta property="article:modified_time" content="2023-11-27T12:26:47.918Z">
+<meta property="article:modified_time" content="2026-04-08T07:19:25.284Z">
 <meta property="article:author" content="Alan Liu">
 <meta property="article:tag" content="Chrome">
-<meta property="article:tag" content="Mobile">
 <meta property="article:tag" content="Console">
+<meta property="article:tag" content="Mobile">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/186185.jpg">
+<meta name="twitter:image" content="https://blog.hialanliu.com/chrome-mobile-console-log/186185.jpg">
   
   <title>使用 Chrome 查看手機網頁 Console Log - 劉穎｜Alan Liu</title>
 
@@ -45,7 +45,7 @@
 
 
   <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
-  <link  rel="stylesheet" href="/blog/lib/hint/hint.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
 
   
     
@@ -69,18 +69,18 @@
 <link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
 
 
-<link  rel="stylesheet" href="/blog/css/main.css" />
+<link  rel="stylesheet" href="/css/main.css" />
 
 <!-- 自定义样式保持在最底部 -->
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
-    var CONFIG = {"hostname":"hi-alan-liu.github.io","root":"/blog/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/blog/local-search.xml"};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
   </script>
-  <script  src="/blog/js/utils.js" ></script>
-  <script  src="/blog/js/color-schema.js" ></script>
-<meta name="generator" content="Hexo 7.1.1">
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 </head>
 
@@ -89,7 +89,7 @@
   <header style="height: 70vh;">
     <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
-    <a class="navbar-brand" href="/blog/">
+    <a class="navbar-brand" href="/">
       <strong>Alan Liu</strong>
     </a>
 
@@ -108,7 +108,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/">
+              <a class="nav-link" href="/">
                 <i class="iconfont icon-home-fill"></i>
                 首頁
               </a>
@@ -120,7 +120,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/archives/">
+              <a class="nav-link" href="/archives/">
                 <i class="iconfont icon-archive-fill"></i>
                 封存
               </a>
@@ -132,7 +132,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/categories/">
+              <a class="nav-link" href="/categories/">
                 <i class="iconfont icon-category-fill"></i>
                 分類
               </a>
@@ -144,7 +144,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/tags/">
+              <a class="nav-link" href="/tags/">
                 <i class="iconfont icon-tags-fill"></i>
                 標籤
               </a>
@@ -156,7 +156,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/about/">
+              <a class="nav-link" href="/about/">
                 <i class="iconfont icon-user-fill"></i>
                 關於
               </a>
@@ -177,7 +177,7 @@
 </nav>
 
     <div class="banner" id="banner" parallax=true
-         style="background: url('/blog/img/default.gif') no-repeat center center;
+         style="background: url('/img/default.gif') no-repeat center center;
            background-size: cover;">
       <div class="full-bg-img">
         <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
@@ -249,23 +249,23 @@
 <h2 id="開始"><a href="#開始" class="headerlink" title="開始"></a>開始</h2><h3 id="第一步、進入手機設定-Android"><a href="#第一步、進入手機設定-Android" class="headerlink" title="第一步、進入手機設定 [Android]"></a>第一步、進入手機設定 [Android]</h3><p><em># 如果已開啟 USB 偵錯，可跳過此步驟。</em> <a href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%E3%80%81%E9%80%B2%E5%85%A5-Chrome-inspect-%E9%A0%81%E9%9D%A2">點我跳至第二步</a></p>
 <h4 id="1-啟動開發者模式"><a href="#1-啟動開發者模式" class="headerlink" title="1. 啟動開發者模式"></a>1. 啟動開發者模式</h4><p>手機進入設定 &gt; 關於本機 &gt; 版本資訊</p>
 <p>點擊版本號碼 10 下，即可啟動開發者模式</p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/186185.jpg" srcset="/blog/img/loading.gif" lazyload alt="啟動開發者模式"></p>
+<p><img src="/chrome-mobile-console-log/186185.jpg" srcset="/img/loading.gif" lazyload alt="啟動開發者模式"></p>
 <p>開啟後接下一步</p>
 <h4 id="2-啟動-USB-偵錯"><a href="#2-啟動-USB-偵錯" class="headerlink" title="2. 啟動 USB 偵錯"></a>2. 啟動 USB 偵錯</h4><p>手機進入設定 &gt; 其他設定 &gt; 開發人員選項</p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/186187.jpg" srcset="/blog/img/loading.gif" lazyload alt="開發人員選項"></p>
+<p><img src="/chrome-mobile-console-log/186187.jpg" srcset="/img/loading.gif" lazyload alt="開發人員選項"></p>
 <p>找到 USB 偵錯並開啟</p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/186188.jpg" srcset="/blog/img/loading.gif" lazyload alt="啟動 USB 偵錯"></p>
+<p><img src="/chrome-mobile-console-log/186188.jpg" srcset="/img/loading.gif" lazyload alt="啟動 USB 偵錯"></p>
 <p>開啟後即可進行下一步</p>
 <h3 id="第二步、進入-Chrome-inspect-頁面"><a href="#第二步、進入-Chrome-inspect-頁面" class="headerlink" title="第二步、進入 Chrome inspect 頁面"></a>第二步、進入 Chrome inspect 頁面</h3><p>手機使用傳輸線接上電腦後</p>
 <p>手機開啟chrome並進入想要觀看 Console 的網站</p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/186184.jpg" srcset="/blog/img/loading.gif" lazyload alt="網站"></p>
+<p><img src="/chrome-mobile-console-log/186184.jpg" srcset="/img/loading.gif" lazyload alt="網站"></p>
 <p>PC 網站網址輸入 <code>chrome://inspect/#devices</code></p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/1701015276776.jpg" srcset="/blog/img/loading.gif" lazyload alt="inspect 範例"></p>
+<p><img src="/chrome-mobile-console-log/1701015276776.jpg" srcset="/img/loading.gif" lazyload alt="inspect 範例"></p>
 <p>這裡可看到所有手機正在開啟的頁面</p>
 <p>接著點選 Inspect 即可觀看頁面 Console</p>
-<p><img src="/blog/Chrome-Mobile-Console-Log/1701015300744.jpg" srcset="/blog/img/loading.gif" lazyload alt="進入頁面"></p>
+<p><img src="/chrome-mobile-console-log/1701015300744.jpg" srcset="/img/loading.gif" lazyload alt="進入頁面"></p>
 <p>今天的教學就到此</p>
-<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/blog/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
+<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
 <p>參考</p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/37256331/is-it-possible-to-open-developer-tools-console-in-chrome-on-android-phone">Is it possible to open developer tools console in Chrome on Android phone?
@@ -283,7 +283,7 @@
                   <div class="post-meta mr-3">
                     <i class="iconfont icon-category"></i>
                     
-                      <a class="hover-with-bg" href="/blog/categories/Other/">Other</a>
+                      <a class="hover-with-bg" href="/categories/Other/">Other</a>
                     
                   </div>
                 
@@ -291,20 +291,20 @@
                   <div class="post-meta">
                     <i class="iconfont icon-tags"></i>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Chrome/">Chrome</a>
+                      <a class="hover-with-bg" href="/tags/Chrome/">Chrome</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Mobile/">Mobile</a>
+                      <a class="hover-with-bg" href="/tags/Mobile/">Mobile</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Console/">Console</a>
+                      <a class="hover-with-bg" href="/tags/Console/">Console</a>
                     
                   </div>
                 
               </div>
               
                 <p class="note note-warning">
-                  <strong>本文作者: </strong><a href="/blog/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
-                  <strong>本文連結: </strong><a href="https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/">https://hi-alan-liu.github.io/blog/Chrome-Mobile-Console-Log/</a> <br>
-                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/chrome-mobile-console-log/">https://blog.hialanliu.com/chrome-mobile-console-log/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
                 </p>
               
               
@@ -312,7 +312,7 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/blog/Palworld-Instruction/">
+                      <a href="/palworld-instruction/">
                         <i class="iconfont icon-arrowleft"></i>
                         <span class="hidden-mobile">幻獸帕魯伺服器常用指令</span>
                         <span class="visible-mobile">上一篇</span>
@@ -322,7 +322,7 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/blog/IIS-NET-Core-Environment/">
+                      <a href="/iis-net-core-environment/">
                         <span class="hidden-mobile">IIS - Asp Net corn 設定 Environment</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
@@ -345,8 +345,8 @@
     
       <script type="text/javascript">
         var disqus_config = function() {
-          this.page.url = 'https://hi-alan-liu.github.io/Chrome-Mobile-Console-Log/';
-          this.page.identifier = '/blog/Chrome-Mobile-Console-Log/';
+          this.page.url = 'https://blog.hialanliu.com/chrome-mobile-console-log/';
+          this.page.identifier = '/chrome-mobile-console-log/';
         };
         Fluid.utils.loadComments('#disqus_thread', function() {
           var d = document, s = d.createElement('script');
@@ -468,18 +468,18 @@
 
 <script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
 <script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
-<script  src="/blog/js/events.js" ></script>
-<script  src="/blog/js/plugins.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
 
 <!-- Plugins -->
 
 
-  <script  src="/blog/js/local-search.js" ></script>
+  <script  src="/js/local-search.js" ></script>
 
 
 
   
-    <script  src="/blog/js/img-lazyload.js" ></script>
+    <script  src="/js/img-lazyload.js" ></script>
   
 
 
@@ -565,7 +565,7 @@
 
 
 <!-- 主题的启动项 保持在最底部 -->
-<script  src="/blog/js/boot.js" ></script>
+<script  src="/js/boot.js" ></script>
 
 
 </body>

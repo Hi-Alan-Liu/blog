@@ -7,8 +7,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/blog/img/favicon.png">
-  <link rel="icon" href="/blog/img/favicon.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
   <meta http-equiv="x-ua-compatible" content="ie=edge">
   
@@ -19,22 +19,22 @@
   <meta name="description" content="解決 Azure - Vue 靜態網站 404 問題準備[Azure 官方網址] (https:&#x2F;&#x2F;portal.azure.com&#x2F;) 安裝完畢後在進行下一步  開始問題佈署於 Azure - 靜態 Web 應用程式 的 Vue 專案 再切換頁面時會出現 404 : not found 的問題  解決方式再 Vue 專案內建立 staticwebapp.config.json 檔案 static">
 <meta property="og:type" content="article">
 <meta property="og:title" content="解決 Azure - Vue 靜態網站 404 問題">
-<meta property="og:url" content="https://hi-alan-liu.github.io/Azure-Vue-Static-Web/index.html">
+<meta property="og:url" content="https://blog.hialanliu.com/azure-vue-static-web/index.html">
 <meta property="og:site_name" content="劉穎｜Alan Liu">
 <meta property="og:description" content="解決 Azure - Vue 靜態網站 404 問題準備[Azure 官方網址] (https:&#x2F;&#x2F;portal.azure.com&#x2F;) 安裝完畢後在進行下一步  開始問題佈署於 Azure - 靜態 Web 應用程式 的 Vue 專案 再切換頁面時會出現 404 : not found 的問題  解決方式再 Vue 專案內建立 staticwebapp.config.json 檔案 static">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Azure-Vue-Static-Web/1684226521857.jpg">
-<meta property="og:image" content="https://hi-alan-liu.github.io/blog/Azure-Vue-Static-Web/1684227841490.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/azure-vue-static-web/1684226521857.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/azure-vue-static-web/1684227841490.jpg">
 <meta property="og:image" content="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8">
 <meta property="article:published_time" content="2023-05-16T09:34:00.000Z">
-<meta property="article:modified_time" content="2023-11-16T16:25:15.728Z">
+<meta property="article:modified_time" content="2026-04-08T07:19:25.281Z">
 <meta property="article:author" content="Alan Liu">
-<meta property="article:tag" content="Vue.js">
 <meta property="article:tag" content="Azure">
+<meta property="article:tag" content="Vue.js">
 <meta property="article:tag" content="router">
 <meta property="article:tag" content="saticwebapp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://hi-alan-liu.github.io/blog/Azure-Vue-Static-Web/1684226521857.jpg">
+<meta name="twitter:image" content="https://blog.hialanliu.com/azure-vue-static-web/1684226521857.jpg">
   
   <title>解決 Azure - Vue 靜態網站 404 問題 - 劉穎｜Alan Liu</title>
 
@@ -42,7 +42,7 @@
 
 
   <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
-  <link  rel="stylesheet" href="/blog/lib/hint/hint.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
 
   
     
@@ -66,18 +66,18 @@
 <link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
 
 
-<link  rel="stylesheet" href="/blog/css/main.css" />
+<link  rel="stylesheet" href="/css/main.css" />
 
 <!-- 自定义样式保持在最底部 -->
 
 
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
-    var CONFIG = {"hostname":"hi-alan-liu.github.io","root":"/blog/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/blog/local-search.xml"};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":"G-RMEY7HCZWR","gtag":"G-RMEY7HCZWR","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
   </script>
-  <script  src="/blog/js/utils.js" ></script>
-  <script  src="/blog/js/color-schema.js" ></script>
-<meta name="generator" content="Hexo 7.1.1">
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
 <style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
 </head>
 
@@ -86,7 +86,7 @@
   <header style="height: 70vh;">
     <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
-    <a class="navbar-brand" href="/blog/">
+    <a class="navbar-brand" href="/">
       <strong>Alan Liu</strong>
     </a>
 
@@ -105,7 +105,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/">
+              <a class="nav-link" href="/">
                 <i class="iconfont icon-home-fill"></i>
                 首頁
               </a>
@@ -117,7 +117,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/archives/">
+              <a class="nav-link" href="/archives/">
                 <i class="iconfont icon-archive-fill"></i>
                 封存
               </a>
@@ -129,7 +129,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/categories/">
+              <a class="nav-link" href="/categories/">
                 <i class="iconfont icon-category-fill"></i>
                 分類
               </a>
@@ -141,7 +141,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/tags/">
+              <a class="nav-link" href="/tags/">
                 <i class="iconfont icon-tags-fill"></i>
                 標籤
               </a>
@@ -153,7 +153,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/blog/about/">
+              <a class="nav-link" href="/about/">
                 <i class="iconfont icon-user-fill"></i>
                 關於
               </a>
@@ -174,7 +174,7 @@
 </nav>
 
     <div class="banner" id="banner" parallax=true
-         style="background: url('/blog/img/default.gif') no-repeat center center;
+         style="background: url('/img/default.gif') no-repeat center center;
            background-size: cover;">
       <div class="full-bg-img">
         <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
@@ -246,17 +246,17 @@
 <hr>
 <h2 id="開始"><a href="#開始" class="headerlink" title="開始"></a>開始</h2><h3 id="問題"><a href="#問題" class="headerlink" title="問題"></a>問題</h3><p>佈署於 <code>Azure - 靜態 Web 應用程式</code> 的 Vue 專案</p>
 <p>再切換頁面時會出現 <code>404 : not found</code> 的問題</p>
-<p><img src="/blog/Azure-Vue-Static-Web/1684226521857.jpg" srcset="/blog/img/loading.gif" lazyload alt="404 : not found"></p>
+<p><img src="/azure-vue-static-web/1684226521857.jpg" srcset="/img/loading.gif" lazyload alt="404 : not found"></p>
 <h3 id="解決方式"><a href="#解決方式" class="headerlink" title="解決方式"></a>解決方式</h3><p>再 Vue 專案內建立 <code>staticwebapp.config.json</code> 檔案</p>
 <p><code>staticwebapp.config.json</code> 是 Azure 靜態 Web 應用程式 的配置文件，用於定義路由和其他設定，以確保 Vue.js 應用程式在 Azure Static Web Apps 上正確運作。</p>
 <figure class="highlight cmd"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs CMD"># staticwebapp.config.json<br><br>{<br>  "navigationFallback": {<br>      "rewrite": "index.html"<br>  },<br>  "mimeTypes": {<br>      ".json": "text/json"<br>  }<br>}<br></code></pre></td></tr></tbody></table></figure>
 
-<p><img src="/blog/Azure-Vue-Static-Web/1684227841490.jpg" srcset="/blog/img/loading.gif" lazyload alt="staticwebapp.config.json 檔案位置"></p>
+<p><img src="/azure-vue-static-web/1684227841490.jpg" srcset="/img/loading.gif" lazyload alt="staticwebapp.config.json 檔案位置"></p>
 <h3 id="原因"><a href="#原因" class="headerlink" title="原因"></a>原因</h3><p>Vue.js 是一個單頁應用程式框架，使用 Vue Router 來處理客戶端的路由。</p>
 <p>在 Azure Static Web Apps 上部署 Vue.js 應用程式時，伺服器需要知道如何處理這些路由。</p>
 <p>以確保所有路由都指向 index.html 檔案，讓 Vue Router 負責處理路由。</p>
 <p>今天的分享就到此結束</p>
-<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/blog/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
+<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
 <p>參考</p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/azure/static-web-apps/configuration#fallback-routes">azure-fallback-routes</a></li>
@@ -271,7 +271,7 @@
                   <div class="post-meta mr-3">
                     <i class="iconfont icon-category"></i>
                     
-                      <a class="hover-with-bg" href="/blog/categories/Vue-js/">Vue.js</a>
+                      <a class="hover-with-bg" href="/categories/Vue-js/">Vue.js</a>
                     
                   </div>
                 
@@ -279,22 +279,22 @@
                   <div class="post-meta">
                     <i class="iconfont icon-tags"></i>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Vue-js/">Vue.js</a>
+                      <a class="hover-with-bg" href="/tags/Vue-js/">Vue.js</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/Azure/">Azure</a>
+                      <a class="hover-with-bg" href="/tags/Azure/">Azure</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/router/">router</a>
+                      <a class="hover-with-bg" href="/tags/router/">router</a>
                     
-                      <a class="hover-with-bg" href="/blog/tags/saticwebapp/">saticwebapp</a>
+                      <a class="hover-with-bg" href="/tags/saticwebapp/">saticwebapp</a>
                     
                   </div>
                 
               </div>
               
                 <p class="note note-warning">
-                  <strong>本文作者: </strong><a href="/blog/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
-                  <strong>本文連結: </strong><a href="https://hi-alan-liu.github.io/blog/Azure-Vue-Static-Web/">https://hi-alan-liu.github.io/blog/Azure-Vue-Static-Web/</a> <br>
-                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/azure-vue-static-web/">https://blog.hialanliu.com/azure-vue-static-web/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
                 </p>
               
               
@@ -302,7 +302,7 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/blog/snowy-mooncake/">
+                      <a href="/snowy-mooncake/">
                         <i class="iconfont icon-arrowleft"></i>
                         <span class="hidden-mobile">手作 - 中秋冰皮月餅</span>
                         <span class="visible-mobile">上一篇</span>
@@ -312,7 +312,7 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/blog/IIS-Autoindex/">
+                      <a href="/iis-autoindex/">
                         <span class="hidden-mobile">IIS 實現 Autoindex 下載站點</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
@@ -335,8 +335,8 @@
     
       <script type="text/javascript">
         var disqus_config = function() {
-          this.page.url = 'https://hi-alan-liu.github.io/Azure-Vue-Static-Web/';
-          this.page.identifier = '/blog/Azure-Vue-Static-Web/';
+          this.page.url = 'https://blog.hialanliu.com/azure-vue-static-web/';
+          this.page.identifier = '/azure-vue-static-web/';
         };
         Fluid.utils.loadComments('#disqus_thread', function() {
           var d = document, s = d.createElement('script');
@@ -458,18 +458,18 @@
 
 <script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
 <script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
-<script  src="/blog/js/events.js" ></script>
-<script  src="/blog/js/plugins.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
 
 <!-- Plugins -->
 
 
-  <script  src="/blog/js/local-search.js" ></script>
+  <script  src="/js/local-search.js" ></script>
 
 
 
   
-    <script  src="/blog/js/img-lazyload.js" ></script>
+    <script  src="/js/img-lazyload.js" ></script>
   
 
 
@@ -555,7 +555,7 @@
 
 
 <!-- 主题的启动项 保持在最底部 -->
-<script  src="/blog/js/boot.js" ></script>
+<script  src="/js/boot.js" ></script>
 
 
 </body>
