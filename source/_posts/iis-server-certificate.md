@@ -13,7 +13,7 @@ date: 2023-01-30 16:06:00
 ## 準備
 
 
-指令產生憑證，可參考 [NAME.COM SSL 憑證](https://hi-alan-liu.github.io/blog/NAME.COM-certificate/)
+指令產生憑證，可參考 {% post_link name.com-certificate 'NAME.COM SSL 憑證' %}
 
 ![準備憑證檔案](1675069465828.jpg)
 
