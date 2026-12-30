@@ -1,0 +1,593 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-TW" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon.png">
+  <link rel="icon" href="/img/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="description" content="Hi , 這是 Alan 隨手紀錄的程式手札">
+  <meta name="author" content="Alan Liu">
+  <meta name="keywords" content="">
+  <meta name="description" content="Linux - Shell Script 備份檔案前言因遊玩幻獸帕魯需要定期備份伺服器 所以需要寫一個 shell 去進行備份檔案並壓縮檔案 開始第一步、建立 Shell Script 檔案進行檔案備份1vi Palworld.sh   Palworld.sh 內容如下 1234567891011121314151617181920#!&#x2F;bin&#x2F;bashbackup_path&#x3D;&quot;&#x2F;home&#x2F;hia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux - Shell Script 備份檔案">
+<meta property="og:url" content="https://blog.hialanliu.com/linuxshellbackup/index.html">
+<meta property="og:site_name" content="劉穎｜Alan Liu">
+<meta property="og:description" content="Linux - Shell Script 備份檔案前言因遊玩幻獸帕魯需要定期備份伺服器 所以需要寫一個 shell 去進行備份檔案並壓縮檔案 開始第一步、建立 Shell Script 檔案進行檔案備份1vi Palworld.sh   Palworld.sh 內容如下 1234567891011121314151617181920#!&#x2F;bin&#x2F;bashbackup_path&#x3D;&quot;&#x2F;home&#x2F;hia">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706546050051.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706546651028.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706547415691.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706547856773.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706547865893.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706547875094.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706547927784.jpg">
+<meta property="og:image" content="https://blog.hialanliu.com/linuxshellbackup/1706548521298.jpg">
+<meta property="og:image" content="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8">
+<meta property="article:published_time" content="2024-01-29T16:29:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T15:53:14.223Z">
+<meta property="article:author" content="Alan Liu">
+<meta property="article:tag" content="Crontab">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="Palworld">
+<meta property="article:tag" content="Shell Script">
+<meta property="article:tag" content="Tar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.hialanliu.com/linuxshellbackup/1706546050051.jpg">
+  
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8680608225515111" crossorigin="anonymous"></script>
+  
+  <title>Linux - Shell Script 備份檔案 - 劉穎｜Alan Liu</title>
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/css/bootstrap.min.css" />
+
+
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@4/github-markdown.min.css" />
+  <link  rel="stylesheet" href="/lib/hint/hint.min.css" />
+
+  
+    
+    
+      
+      <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@10/styles/github-gist.min.css" />
+    
+  
+
+  
+    <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.css" />
+  
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_ba1fz6golrf.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_kmeydafke9r.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+<!-- 自定义样式保持在最底部 -->
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    var CONFIG = {"hostname":"blog.hialanliu.com","root":"/","version":"1.8.12","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"copy_btn":true,"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"baidu":null,"google":null,"gtag":"G-NJTLPK9M85","tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname"}},"search_path":"/local-search.xml"};
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+<meta name="generator" content="Hexo 8.1.2">
+<style>.github-emoji { position: relative; display: inline-block; width: 1.2em; min-height: 1.2em; overflow: hidden; vertical-align: top; color: transparent; }  .github-emoji > span { position: relative; z-index: 10; }  .github-emoji img, .github-emoji .fancybox { margin: 0 !important; padding: 0 !important; border: none !important; outline: none !important; text-decoration: none !important; user-select: none !important; cursor: auto !important; }  .github-emoji img { height: 1.2em !important; width: 1.2em !important; position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; user-select: none !important; cursor: auto !important; } .github-emoji-fallback { color: inherit; } .github-emoji-fallback img { opacity: 0 !important; }</style>
+</head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Alan Liu</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                首頁
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                封存
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                分類
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                標籤
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                關於
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              &nbsp;<i class="iconfont icon-search"></i>&nbsp;
+            </a>
+          </li>
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="banner" id="banner" parallax=true
+         style="background: url('/img/default.gif') no-repeat center center;
+           background-size: cover;">
+      <div class="full-bg-img">
+        <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+          <div class="page-header text-center fade-in-up">
+            <span class="h2" id="subtitle" title="Linux - Shell Script 備份檔案">
+              
+            </span>
+
+            
+              <div class="mt-3">
+  
+  
+    <span class="post-meta">
+      <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+      <time datetime="2024-01-30 00:29" pubdate>
+        2024年1月30日 凌晨
+      </time>
+    </span>
+  
+</div>
+
+<div class="mt-1">
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-chart"></i>
+      1.7k 字
+    </span>
+  
+
+  
+    <span class="post-meta mr-2">
+      <i class="iconfont icon-clock-fill"></i>
+      
+      
+      5 分钟
+    </span>
+  
+
+  
+  
+</div>
+
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div class="py-5" id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">Linux - Shell Script 備份檔案</h1>
+            
+            <div class="markdown-body">
+              <h1 id="Linux-Shell-Script-備份檔案"><a href="#Linux-Shell-Script-備份檔案" class="headerlink" title="Linux - Shell Script 備份檔案"></a>Linux - Shell Script 備份檔案</h1><h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>因遊玩幻獸帕魯需要定期備份伺服器</p>
+<p>所以需要寫一個 shell 去進行備份檔案並壓縮檔案</p>
+<h2 id="開始"><a href="#開始" class="headerlink" title="開始"></a>開始</h2><h3 id="第一步、建立-Shell-Script-檔案進行檔案備份"><a href="#第一步、建立-Shell-Script-檔案進行檔案備份" class="headerlink" title="第一步、建立 Shell Script 檔案進行檔案備份"></a>第一步、建立 Shell Script 檔案進行檔案備份</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">vi Palworld.sh<br></code></pre></td></tr></tbody></table></figure>
+
+<p><img src="/linuxshellbackup/1706546050051.jpg" srcset="/img/loading.gif" lazyload alt="建立 sh 檔案"></p>
+<p>Palworld.sh 內容如下</p>
+<figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-meta">#!/bin/bash</span><br>backup_path=<span class="hljs-string">"/home/hialanliugood/Steam/steamapps/common/PalServer/Pal/Saved/SaveGames"</span> <span class="hljs-comment"># 備份路徑</span><br>folder_name=<span class="hljs-string">"0"</span> <span class="hljs-comment"># 目標資料夾名稱</span><br>current_datetime=$(<span class="hljs-built_in">date</span> +<span class="hljs-string">"%Y%m%d%H%M"</span>) <span class="hljs-comment"># 取得當前日期和時間</span><br>backup_file=<span class="hljs-string">"<span class="hljs-variable">${folder_name}</span>_<span class="hljs-variable">${current_datetime}</span>.tar.gz"</span> <span class="hljs-comment"># 壓縮檔名</span><br>full_path=<span class="hljs-string">"<span class="hljs-variable">${backup_path}</span>/<span class="hljs-variable">${folder_name}</span>"</span> <span class="hljs-comment"># 完整路徑</span><br>finish_backup_path=<span class="hljs-string">"<span class="hljs-variable">${backup_path}</span>/backup"</span><br><span class="hljs-keyword">if</span> [ -d <span class="hljs-string">"<span class="hljs-variable">$full_path</span>"</span> ]; <span class="hljs-keyword">then</span><br>    <span class="hljs-built_in">cd</span> <span class="hljs-string">"<span class="hljs-variable">$full_path</span>"</span> || <span class="hljs-built_in">exit</span> <span class="hljs-comment"># 進入目標資料</span><br>    tar -czf <span class="hljs-string">"<span class="hljs-variable">$backup_file</span>"</span> . <span class="hljs-comment"># 壓縮目標資料夾內容到指定檔案</span><br>    <span class="hljs-built_in">mv</span> <span class="hljs-string">"<span class="hljs-variable">$backup_file</span>"</span> <span class="hljs-string">"<span class="hljs-variable">$finish_backup_path</span>"</span> <span class="hljs-comment"># 搬移壓縮檔位置</span><br>    <span class="hljs-built_in">cd</span> - || <span class="hljs-built_in">exit</span> <span class="hljs-comment"># 切換回原始目錄</span><br>    <span class="hljs-built_in">echo</span> <span class="hljs-string">"備份成功：<span class="hljs-variable">${full_path}</span> -&gt; <span class="hljs-variable">${backup_file}</span>"</span><br><br>    <span class="hljs-comment"># 刪除過去3天以上的備份檔案</span><br>    find <span class="hljs-string">"<span class="hljs-variable">$finish_backup_path</span>"</span> -name <span class="hljs-string">"<span class="hljs-variable">${folder_name}</span>_*.tar.gz"</span> -<span class="hljs-built_in">type</span> f -mtime +3 -<span class="hljs-built_in">exec</span> <span class="hljs-built_in">rm</span> {} \;<br>    <span class="hljs-built_in">echo</span> <span class="hljs-string">"刪除過去3天以上的備份檔案完成"</span><br><span class="hljs-keyword">else</span><br>    <span class="hljs-built_in">echo</span> <span class="hljs-string">"錯誤：目標資料夾 <span class="hljs-variable">${full_path}</span> 不存在"</span><br><span class="hljs-keyword">fi</span><br></code></pre></td></tr></tbody></table></figure>
+
+<p>backup_path: 需備份的檔案絕對路徑</p>
+<p>folder_name: 需要備份的資料夾</p>
+<p>current_datetime: 取得日期</p>
+<p>backup_file: 壓縮檔名</p>
+<p>full_path: 備份壓縮檔儲存路徑</p>
+<h3 id="第二步、測試執行-Shell-Script-檔案"><a href="#第二步、測試執行-Shell-Script-檔案" class="headerlink" title="第二步、測試執行 Shell Script 檔案"></a>第二步、測試執行 Shell Script 檔案</h3><p>直接輸入</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">./Palworld.sh<br></code></pre></td></tr></tbody></table></figure>
+
+<p><img src="/linuxshellbackup/1706546651028.jpg" srcset="/img/loading.gif" lazyload alt="執行 sh"></p>
+<p>如果出現 <code>-bash: ./Palworld.sh: Permission denied</code></p>
+<p>代表權限不足，請輸入</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">chmod +x ./Palworld.sh<br></code></pre></td></tr></tbody></table></figure>
+
+<p>執行成功後的樣子</p>
+<p><img src="/linuxshellbackup/1706547415691.jpg" srcset="/img/loading.gif" lazyload alt="成功範例"></p>
+<h3 id="第三步、使用-Crontab-執行排程"><a href="#第三步、使用-Crontab-執行排程" class="headerlink" title="第三步、使用 Crontab 執行排程"></a>第三步、使用 Crontab 執行排程</h3><p>輸入以下指令</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">crontab -e<br></code></pre></td></tr></tbody></table></figure>
+
+<p>在最下方加入以下指令</p>
+<p>此範例為一小時執行一次</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">0 * * * * /home/hialanliugood/Palworld.sh<br></code></pre></td></tr></tbody></table></figure>
+
+<p><img src="/linuxshellbackup/1706547856773.jpg" srcset="/img/loading.gif" lazyload alt="範例"></p>
+<p>儲存方法為 Ctrl + X -&gt; 接著按 Y -&gt; 在按下 Enter</p>
+<p><img src="/linuxshellbackup/1706547865893.jpg" srcset="/img/loading.gif" lazyload alt="接著按 Y"></p>
+<p><img src="/linuxshellbackup/1706547875094.jpg" srcset="/img/loading.gif" lazyload alt="在按下 Enter"></p>
+<h3 id="第四步、檢查-Crontab-是否執行"><a href="#第四步、檢查-Crontab-是否執行" class="headerlink" title="第四步、檢查 Crontab 是否執行"></a>第四步、檢查 Crontab 是否執行</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">crontab -l<br></code></pre></td></tr></tbody></table></figure>
+
+<p><img src="/linuxshellbackup/1706547927784.jpg" srcset="/img/loading.gif" lazyload alt="範例"></p>
+<p>到這邊就可以自動進行備份囉!~</p>
+<h3 id="第五步、如果想要新增自動刪除"><a href="#第五步、如果想要新增自動刪除" class="headerlink" title="第五步、如果想要新增自動刪除"></a>第五步、如果想要新增自動刪除</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs Linux">vi Palworld.sh<br></code></pre></td></tr></tbody></table></figure>
+
+<p>新增 刪除判斷</p>
+<figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs Linux"># 刪除過去3天以上的備份檔案<br>find "$finish_backup_path" -name "${folder_name}_*.tar.gz" -type f -mtime +3 -exec rm {} \;<br>echo "刪除過去3天以上的備份檔案完成"<br></code></pre></td></tr></tbody></table></figure>
+
+<p><img src="/linuxshellbackup/1706548521298.jpg" srcset="/img/loading.gif" lazyload alt="完整範例"></p>
+<p>今天的教學就到此</p>
+<h3 id="Thank-you-smile"><a href="#Thank-you-smile" class="headerlink" title="Thank you! :smile:"></a>Thank you! <span class="github-emoji"><span>😄</span><img src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png?v8" srcset="/img/loading.gif" lazyload aria-hidden="true" onerror="this.parent.classList.add('github-emoji-fallback')"></span></h3><hr>
+<p>參考</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://klab.tw/2023/02/use-linux-script-to-automatically-delete-files-every-day/">使用Linux Shell Script，每天自動刪除或定期備份超過N天的日誌檔案</a></li>
+</ul>
+
+            </div>
+            <hr>
+            <div>
+              <div class="post-metas mb-3">
+                
+                  <div class="post-meta mr-3">
+                    <i class="iconfont icon-category"></i>
+                    
+                      <a class="hover-with-bg" href="/categories/Linux/">Linux</a>
+                    
+                  </div>
+                
+                
+                  <div class="post-meta">
+                    <i class="iconfont icon-tags"></i>
+                    
+                      <a class="hover-with-bg" href="/tags/Palworld/">Palworld</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Linux/">Linux</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Shell-Script/">Shell Script</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Crontab/">Crontab</a>
+                    
+                      <a class="hover-with-bg" href="/tags/Tar/">Tar</a>
+                    
+                  </div>
+                
+              </div>
+              
+                <p class="note note-warning">
+                  <strong>本文作者: </strong><a href="/">我的名字叫劉穎，也可以叫我 Alan</a> <br>
+                  <strong>本文連結: </strong><a href="https://blog.hialanliu.com/linuxshellbackup/">https://blog.hialanliu.com/linuxshellbackup/</a> <br>
+                  <strong>版權聲明: </strong>本站所有文章除特別聲明外，均採用 <a target="_blank" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh" rel="nofollow noopener">CC BY-SA 4.0 協議</a> 。轉載請註明出處！
+                </p>
+              
+              
+                <div class="post-prevnext">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/dotnetfilereadandwrite/">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">.NET - 本地檔案讀取及寫入</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/palworld-instruction/">
+                        <span class="hidden-mobile">幻獸帕魯伺服器常用指令</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+              <!-- Comments -->
+              <article class="comments" id="comments" lazyload>
+                
+                  
+                
+                
+  <div class="disqus" style="width:100%">
+    <div id="disqus_thread"></div>
+    
+      <script type="text/javascript">
+        var disqus_config = function() {
+          this.page.url = 'https://blog.hialanliu.com/linuxshellbackup/';
+          this.page.identifier = '/linuxshellbackup/';
+        };
+        Fluid.utils.loadComments('#disqus_thread', function() {
+          var d = document, s = d.createElement('script');
+          s.src = '//' + 'alanliublog' + '.disqus.com/embed.js';
+          s.setAttribute('data-timestamp', new Date());
+          (d.head || d.body).appendChild(s);
+        });
+      </script>
+    
+    <noscript>Please enable JavaScript to view the comments</noscript>
+  </div>
+
+
+              </article>
+            
+          </article>
+        </div>
+      </div>
+    </div>
+    
+      <div class="d-none d-lg-block col-lg-2 toc-container" id="toc-ctn">
+        <div id="toc">
+  <p class="toc-header"><i class="iconfont icon-list"></i>&nbsp;目錄</p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+<!-- Custom -->
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜尋</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">關鍵字</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    
+  </main>
+
+  <footer class="text-center mt-5 py-3">
+  <div class="footer-content">
+     <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+  </div>
+  
+  <div class="statistics">
+    
+    
+
+    
+      
+        <!-- 不蒜子统计PV -->
+        <span id="busuanzi_container_site_pv" style="display: none">
+            總訪問量 
+            <span id="busuanzi_value_site_pv"></span>
+             次
+          </span>
+      
+      
+        <!-- 不蒜子统计UV -->
+        <span id="busuanzi_container_site_uv" style="display: none">
+            總訪客數 
+            <span id="busuanzi_value_site_uv"></span>
+             人
+          </span>
+      
+    
+  </div>
+
+
+  
+
+  
+</footer>
+
+
+  <!-- SCRIPTS -->
+  
+  <script  src="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nprogress@0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://cdn.jsdelivr.net/npm/jquery@3/dist/jquery.min.js" ></script>
+<script  src="https://cdn.jsdelivr.net/npm/bootstrap@4/dist/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+<!-- Plugins -->
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+  
+
+
+
+  
+    <script  src="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@3/dist/jquery.fancybox.min.js" ></script>
+  
+  
+    <script  src="https://cdn.jsdelivr.net/npm/anchor-js@4/anchor.min.js" ></script>
+  
+  
+    <script defer src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js" ></script>
+  
+
+
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+  <script  src="https://cdn.jsdelivr.net/npm/typed.js@2/lib/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var title = document.getElementById('subtitle').title;
+      
+      typing(title)
+      
+    })(window, document);
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+    <!-- Google gtag.js -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJTLPK9M85"></script>
+    <script defer>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-NJTLPK9M85');
+    </script>
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+<!-- 主题的启动项 保持在最底部 -->
+<script  src="/js/boot.js" ></script>
+
+
+</body>
+</html>
