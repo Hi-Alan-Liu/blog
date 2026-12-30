@@ -4,6 +4,35 @@
   
   
   <entry>
+    <title>Muse 使用教學：用排程打造每日彙整圖表</title>
+    <link href="/muse-daily-briefing/"/>
+    <url>/muse-daily-briefing/</url>
+    
+    <content type="html"><![CDATA[<p>Muse 是 Meta 推出的個人 AI 助理，可以在 App、網頁（muse.ai）或 WhatsApp 中對話，並且能依排程自動幫你做事。本篇示範如何用一段提示詞建立「每日彙整」：每天早上自動整理辦公地點的天氣、今日行程與你關心的主題，最後產生一張有風格的 Daily 圖表。</p><span id="more"></span><hr><h2 id="成果預覽"><a href="#成果預覽" class="headerlink" title="成果預覽"></a>成果預覽</h2><p>每天早上固定時間，Muse 會在對話中產出一張彙整圖表（之後也能在 Library 分頁找到），內容包含：</p><table><thead><tr><th>區塊</th><th>內容</th></tr></thead><tbody><tr><td>天氣</td><td>當天辦公地點的天氣、氣溫、降雨機率、<strong>是否需要帶傘</strong></td></tr><tr><td>行程</td><td>今日行事曆，依時間排序</td></tr><tr><td>自訂主題</td><td>例如熱門新聞三則、遊戲改版資訊、搶票開賣資訊</td></tr></tbody></table><p>重點是<strong>辦公地點會跟著行事曆變動</strong>：平常查台北辦公室的天氣；當天行程在高雄，就自動改查高雄。</p><hr><h2 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h2><ol><li><strong>註冊並登入</strong>：到 <a href="https://muse.ai/">muse.ai</a> 或下載 App，依畫面指示註冊並完成初始設定。</li><li><strong>連接行事曆</strong>：直接對 Muse 說「連接我的 Google Calendar」，或到 Settings &gt; Connectors 授權。</li><li><strong>確認時區</strong>：先問 Muse「我現在的時區是什麼？」，時區錯了排程就會在錯的時間執行。</li></ol><blockquote><p>Muse 目前分區域開放，功能與介面名稱以你實際看到的 App 為準。</p></blockquote><hr><h2 id="Step-1：建立每日排程"><a href="#Step-1：建立每日排程" class="headerlink" title="Step 1：建立每日排程"></a>Step 1：建立每日排程</h2><p>Muse 的排程<strong>直接在對話中用自然語言建立</strong>。把下面這段貼給 Muse，並把地點、時間換成自己的：</p><figure class="highlight markdown"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs markdown">請幫我建立一個排程任務，每天早上 7:30（台北時間）執行「每日彙整」：<br><br><span class="hljs-bullet">1.</span> 辦公地點<br><span class="hljs-bullet">   -</span> 讀取我今天的行事曆，若行程有填地點，以當天時間最長的行程所在城市為辦公地點<br><span class="hljs-bullet">   -</span> 若沒有，預設為「台北市內湖區」<br><span class="hljs-bullet">2.</span> 天氣<br><span class="hljs-bullet">   -</span> 查詢該地點今天的天氣、最高/最低溫、降雨機率<br><span class="hljs-bullet">   -</span> 降雨機率 40% 以上就提醒我帶傘<br><span class="hljs-bullet">3.</span> 行程<br><span class="hljs-bullet">   -</span> 依時間列出今天所有行事曆行程（時間、標題、地點）<br><span class="hljs-bullet">4.</span> 我想了解的主題<br><span class="hljs-bullet">   -</span> 最近最熱門的新聞三則，各附一句摘要與來源連結<br><span class="hljs-bullet">5.</span> 產出<br><span class="hljs-bullet">   -</span> 把以上內容整理成一張「Daily 每日彙整」圖表<br><span class="hljs-bullet">   -</span> 這個任務只需要讀取資料，不要寄信、不要修改我的行事曆<br></code></pre></td></tr></tbody></table></figure><p>Muse 建立後會回覆確認。建議<strong>先請它立刻執行一次</strong>（「現在先跑一次給我看」），確認內容正確再讓它每天跑。</p><hr><h2 id="Step-2：加入自己想追的主題"><a href="#Step-2：加入自己想追的主題" class="headerlink" title="Step 2：加入自己想追的主題"></a>Step 2：加入自己想追的主題</h2><p>第 4 點可以自由增減，要調整時直接告訴 Muse「在每日彙整加入／移除某個主題」即可：</p><table><thead><tr><th>主題</th><th>提示詞範例</th></tr></thead><tbody><tr><td>熱門新聞</td><td><code>台灣科技業最熱門的新聞三則，各附一句摘要與來源</code></td></tr><tr><td>遊戲改版</td><td><code>《遊戲名稱》官方公告的最新改版資訊，沒有新公告就略過</code></td></tr><tr><td>搶票資訊</td><td><code>（歌手名稱）演唱會的開賣時間與售票平台；開賣前三天起每天顯示倒數</code></td></tr><tr><td>匯率股價</td><td><code>美元兌台幣匯率與昨日漲跌</code></td></tr></tbody></table><p>寫主題時掌握三個原則：</p><ul><li><strong>指定來源</strong>：例如「以官方公告為準」，避免抓到農場文。</li><li><strong>限制數量</strong>：寫明「三則」「一句摘要」，圖表才不會太擠。</li><li><strong>沒事就略過</strong>：加上「沒有新資訊就不要顯示這一區」，避免每天看到重複內容。</li></ul><blockquote><p>搶票主題是「提醒開賣資訊」，不是代搶。售票網站多半有驗證碼與登入驗證，Muse 遇到會中斷。</p></blockquote><hr><h2 id="Step-3：設定圖表風格"><a href="#Step-3：設定圖表風格" class="headerlink" title="Step 3：設定圖表風格"></a>Step 3：設定圖表風格</h2><p>圖表的外觀同樣用一句話指定。Muse 內建圖片生成，可以直接描述風格，也可以附一張參考圖請它照著做：</p><table><thead><tr><th>風格</th><th>提示詞範例</th></tr></thead><tbody><tr><td>極簡商務</td><td><code>白底、深藍重點色、無襯線字體，像晨會簡報</code></td></tr><tr><td>日系手帳</td><td><code>米色紙張質感、手繪圖示、暖色系</code></td></tr><tr><td>深色科技</td><td><code>深色背景、霓虹線條，像儀表板</code></td></tr><tr><td>像素遊戲</td><td><code>8-bit 像素風，天氣用像素圖示呈現</code></td></tr></tbody></table><p>把風格補進排程裡：</p><figure class="highlight"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs">請把每日彙整的圖表改成「日系手帳風」：米色紙張質感、手繪圖示、暖色系。<br>版面固定為直式三區塊：上方天氣與帶傘提醒、中間今日行程、下方自訂主題。<br>請盡量每天維持同樣的版面與風格。<br></code></pre></td></tr></tbody></table></figure><p><strong>固定版面</strong>很重要：沒寫的話每天的排版都可能不同，不容易一眼掃完。</p><blockquote><p>風格化的圖片偶爾會出現文字或數字錯誤，版面也可能逐日跑掉。遇到時直接請 Muse 修正；若重視數字正確，可要求「圖表用程式繪製，並在圖片下方附上文字版」。</p></blockquote><p>如果想要的是會自動更新的頁面而不是圖片，可以請 Muse 建立一個 <strong>Space</strong>（例如「幫我做一個每日彙整的 Space」）。Space 會留在 App 內，但不會主動提醒你，仍要搭配排程。</p><hr><h2 id="管理排程"><a href="#管理排程" class="headerlink" title="管理排程"></a>管理排程</h2><table><thead><tr><th>想做的事</th><th>怎麼說</th></tr></thead><tbody><tr><td>查看</td><td><code>我有哪些排程任務？</code>（或到 App 的 Upcoming 分頁）</td></tr><tr><td>改時間</td><td><code>把每日彙整改成每天早上 8 點</code></td></tr><tr><td>改內容</td><td><code>每日彙整拿掉遊戲改版，加上匯率</code></td></tr><tr><td>取消</td><td><code>取消每日彙整這個排程</code></td></tr></tbody></table><p>週期任務會一直執行到你取消為止，不用的排程記得刪掉。</p><hr><h2 id="注意事項"><a href="#注意事項" class="headerlink" title="注意事項"></a>注意事項</h2><ul><li><strong>核准請求會卡住排程</strong>：Muse 做敏感動作前會先徵求同意，沒人按就不會繼續。提示詞寫明「只讀取、不寄信、不修改」可以減少需要核准的動作；哪天沒收到彙整，先檢查對話中是否有未回應的核准請求。</li><li><strong>每次執行都會消耗額度</strong>：主題越多、查得越深，用量越高。</li><li><strong>行事曆要填地點</strong>：「辦公地點跟著行程走」靠的是行程的地點欄位，沒填就會用預設地點。</li><li><strong>天氣與新聞是上網查的</strong>：結果偶爾會有出入，重要資訊請點來源確認。</li><li><strong>排程偶爾會漏跑</strong>：週期任務目前不保證每次準時，重要的事別只靠它提醒。</li></ul><hr><h2 id="參考資料"><a href="#參考資料" class="headerlink" title="參考資料"></a>參考資料</h2><ul><li><a href="https://about.fb.com/news/2026/09/introducing-muse">Introducing Muse（Meta 官方公告）</a></li><li><a href="https://www.meta.com/help/superintelligence/1484325780075655/">How to manage reminders and scheduled tasks with Muse</a></li><li><a href="https://www.meta.com/help/superintelligence/1687253048996149/">How Muse works with Connectors</a></li><li><a href="https://about.fb.com/news/2026/11/introducing-spaces-customize-muse-app/">Design the Muse App, Just for You（Spaces 官方公告）</a></li></ul>]]></content>
+    
+    
+    <categories>
+      
+      <category>Tool</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>AI</tag>
+      
+      <tag>Muse</tag>
+      
+      <tag>Automation</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>實戰紀錄：5 句話把官網搬進 Figma</title>
     <link href="/claude-figma-case-study/"/>
     <url>/claude-figma-case-study/</url>
